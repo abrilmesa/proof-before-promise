@@ -2,6 +2,8 @@
 
 **An evidence-first AI procurement evaluator built with Claude.**
 
+![ProofBeforePromise decision room: the recommendation, pilot gates and open conditions](submission/screenshots/01-decision-first-screen.png)
+
 ProofBeforePromise turns a vendor pitch and its supporting documents into an auditable procurement recommendation. Instead of asking an AI to decide whether a product is “good,” it separates claims from evidence, exposes missing proof, assigns conditions and preserves a line-level trail a human reviewer can challenge.
 
 The included case is fictional: a company is considering an AI hiring-screening product. The evaluator returns **APPROVE WITH CONDITIONS** for a limited 60-day shadow-mode pilot. The pilot may not start until two pre-pilot conditions are met (A-02, a data-use addendum; A-04, the retention limit), and production stays blocked until all six conditions (A-01 to A-06) are met and an accountable person approves it. Autonomous rejection is never permitted.
@@ -74,10 +76,15 @@ Run the full verification suite:
 python3 -m unittest discover -s tests -v
 python3 scripts/verify_citations.py
 python3 scripts/verify_submission.py
-python3 scripts/diff_guard.py main   # flags weakened tests or checks versus main
+python3 scripts/diff_guard.py main   # flags weakened tests or checks versus main (see note below)
 ```
 
-`diff_guard.py main` currently exits 1 with twelve findings. Each one was reviewed when its phase was committed:
+
+Before packaging, run `python3 scripts/verify_submission.py --release`. It fails while `artifacts/sample_report.json`, the submission ZIP, or the recorded live plugin check is out of date.
+
+### Note on `diff_guard.py`
+
+The guard compares the tree with `main` and reports every removed test, assertion, check or hook registration, even an intended one. It is not given an allow-list, so it keeps reporting reviewed changes. Run against `main`, it lists twelve findings, each reviewed when its phase was committed:
 
 - **Two hook registrations:** re-expressed with `$CLAUDE_PROJECT_DIR`.
 - **Two Stop-hook gates:** moved into `DEFAULT_CHECKS`.
@@ -86,9 +93,6 @@ python3 scripts/diff_guard.py main   # flags weakened tests or checks versus mai
 - **One "skip":** a test fixture inside `tests/test_guardrails.py`.
 - **One `skipTest`:** runs only when git is not installed.
 
-The guard is deliberately not given an allow-list.
-
-Before packaging, run `python3 scripts/verify_submission.py --release`. It fails while `artifacts/sample_report.json`, the submission ZIP, or the recorded live plugin check is out of date.
 
 ## MCP integration
 
