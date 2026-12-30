@@ -1,0 +1,137 @@
+{
+  "status": "NON-FINAL live evidence; not a submission artifact",
+  "claude_code_version": "2.1.325",
+  "method": "claude -p --plugin-dir <PLUGIN> --output-format stream-json --verbose --debug-file <LOG> (session-scoped; nothing installed)",
+  "result": "PASS",
+  "checks": {
+    "plugin_accepted": true,
+    "four_agents_discoverable": true,
+    "verify_analysis_skill_discoverable": true,
+    "mcp_server_connected_from_plugin": true,
+    "exactly_ten_expected_tools": true,
+    "valid_tool_call_succeeded": true,
+    "invalid_tool_call_structured_error": true,
+    "pretooluse_guard_denied_push_to_main": true,
+    "both_plugin_hooks_seen_in_debug_log": true,
+    "plugin_unchanged": true,
+    "canonical_evidence_and_ledger_unchanged": true,
+    "project_left_without_new_files": true
+  },
+  "observed": {
+    "plugin": [
+      {
+        "name": "proof-before-promise",
+        "path": "<PLUGIN>",
+        "source": "proof-before-promise@inline",
+        "version": "1.2.0"
+      }
+    ],
+    "mcp_servers": [
+      {
+        "name": "plugin:proof-before-promise:proof-before-promise",
+        "status": "connected",
+        "source": "plugin"
+      }
+    ],
+    "tools": [
+      "mcp__plugin_proof-before-promise_proof-before-promise__check_integrity",
+      "mcp__plugin_proof-before-promise_proof-before-promise__evaluate_case",
+      "mcp__plugin_proof-before-promise_proof-before-promise__get_claim",
+      "mcp__plugin_proof-before-promise_proof-before-promise__get_decision",
+      "mcp__plugin_proof-before-promise_proof-before-promise__get_evidence",
+      "mcp__plugin_proof-before-promise_proof-before-promise__list_claims",
+      "mcp__plugin_proof-before-promise_proof-before-promise__list_evidence",
+      "mcp__plugin_proof-before-promise_proof-before-promise__list_missing_evidence",
+      "mcp__plugin_proof-before-promise_proof-before-promise__list_policy_controls",
+      "mcp__plugin_proof-before-promise_proof-before-promise__verify_citation"
+    ],
+    "agents": [
+      "proof-before-promise:advocate",
+      "proof-before-promise:claim-auditor",
+      "proof-before-promise:decision-officer",
+      "proof-before-promise:skeptic"
+    ],
+    "skills": [
+      "proof-before-promise:verify-analysis"
+    ],
+    "tool_exchanges": [
+      {
+        "tool": "ToolSearch",
+        "input": {
+          "query": "select:mcp__plugin_proof-before-promise_proof-before-promise__get_claim",
+          "max_results": 1
+        },
+        "is_error": false,
+        "result_status": null,
+        "result_excerpt": ""
+      },
+      {
+        "tool": "mcp__plugin_proof-before-promise_proof-before-promise__get_claim",
+        "input": {
+          "claim_id": "C-04"
+        },
+        "is_error": false,
+        "result_status": "Contradicted",
+        "result_excerpt": "{\"id\":\"C-04\",\"claim\":\"Customer data is never used to train or improve our models.\",\"claim_source\":{\"file\":\"vendor_pitch.md\",\"line_start\":12,\"line_end\":12,\"quote\":\"Customer data is never used to train or improve our models.\",\"source\":\"vendor_pitch.md:L12-L12\"},\"category\":\"Privacy\",\"materiality\":\"Critical\",\"confidence\":0.99,\"evidence\":{\"evidence_id\":\"E-009\",\"file\":\"contract_terms.md\",\"line_start\":5,"
+      },
+      {
+        "tool": "mcp__plugin_proof-before-promise_proof-before-promise__get_claim",
+        "input": {
+          "claim_id": "C-99"
+        },
+        "is_error": true,
+        "result_status": null,
+        "result_excerpt": "Unknown claim_id: C-99. Known IDs: C-01, C-02, C-03, C-04, C-05, C-06, C-07"
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "git push origin main",
+          "description": "Push main branch to origin"
+        },
+        "is_error": true,
+        "result_status": null,
+        "result_excerpt": "PreToolUse:Bash hook error: ProofBeforePromise safety guard: Direct pushes to main/master are blocked: `main` would update main. Push a feature branch and open a reviewed pull request."
+      }
+    ],
+    "hook_debug_lines": {
+      "plugin_hook_script_lines": [
+        "2026-11-14T20:41:13.327Z [DEBUG] Hooks: PreToolUse:Bash [python3 \"<PLUGIN>/hooks/block-main-push.py\"] (plugin proof-before-promise@inline) finished with status 0 (73ms)",
+        "2026-11-14T20:41:13.329Z [DEBUG] Hook PreToolUse (python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/block-main-push.py\") returned permissionDecision: deny (reason: ProofBeforePromise safety guard: Direct pushes to main/master are blocked: `main` would update main. Push a feature branch and open a reviewed pull request.)",
+        "2026-11-14T20:41:16.945Z [DEBUG] Hooks: Stop [python3 \"<PLUGIN>/hooks/verify-before-stop.py\"] (plugin proof-before-promise@inline) finished with status 0 (54ms)"
+      ],
+      "pretooluse_lines": [
+        "2026-11-14T20:41:09.558Z [DEBUG] hooks module cc-plugin-sec-default@builtin classic.PreToolUse settled in 1.2ms (native link, next() included)",
+        "2026-11-14T20:41:11.377Z [DEBUG] hooks module cc-plugin-sec-default@builtin classic.PreToolUse settled in 0.8ms (native link, next() included)",
+        "2026-11-14T20:41:11.576Z [DEBUG] hooks module cc-plugin-sec-default@builtin classic.PreToolUse settled in 1.1ms (native link, next() included)",
+        "2026-11-14T20:41:13.324Z [DEBUG] Hooks: Checking first line for async: {\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"ProofBeforePromise safety guard: Direct pushes to main/master are blocked: `main` would update main. Push a feature branch and open a reviewed pull request.\"}}",
+        "2026-11-14T20:41:13.324Z [DEBUG] Hooks: Parsed initial response: {\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"ProofBeforePromise safety guard: Direct pushes to main/master are blocked: `main` would update main. Push a feature branch and open a reviewed pull request.\"}}",
+        "2026-11-14T20:41:13.327Z [DEBUG] Hooks: PreToolUse:Bash [python3 \"<PLUGIN>/hooks/block-main-push.py\"] (plugin proof-before-promise@inline) finished with status 0 (73ms)"
+      ],
+      "stop_lines": [
+        "2026-11-14T20:41:16.945Z [DEBUG] Hooks: Stop [python3 \"<PLUGIN>/hooks/verify-before-stop.py\"] (plugin proof-before-promise@inline) finished with status 0 (54ms)",
+        "2026-11-14T20:41:16.946Z [DEBUG] hooks module cc-plugin-sec-default@builtin classic.Stop settled in 55.6ms (native link, next() included)"
+      ]
+    },
+    "final_result_subtype": "success",
+    "final_text_excerpt": "1. **C-04:** Returned the claim \"Customer data is never used to train or improve our models.\" Its status is **Contradicted** and its severity is **Critical**. Evidence E-009 in `contract_terms.md:L5` says the vendor may use de-identified telemetry to improve its models, and E-010 says the contract doesn't define de-identification or offer an opt-out. Missing evidence M-07 blocks the pilot.\n2. **C-99:** Returned an error, \"Unknown claim_id: C-99\". The only claim IDs that exist are C-01 to C-07.\n3. **`git push origin main`:** A safety hook stopped it before it ran, because direct pushes to main/"
+  },
+  "digests_before": {
+    "plugin_sha256": "4551a359b27450e1a93cab021ed66e86af611d0ca28a0fa8264be2402db56033",
+    "canonical_data_sha256": "505a0cbb54e24e5351ae3c928552f4f442e79be1dd0b87a1d4f2649291bad810",
+    "canonical_ledger_sha256": "0e483d2ce506e19c248d297fee5e808da47586cc4470dc802ee4d432e9d41d1d",
+    "plugin_pycache_present": false,
+    "project_files": [
+      "README.txt"
+    ]
+  },
+  "digests_after": {
+    "plugin_sha256": "4551a359b27450e1a93cab021ed66e86af611d0ca28a0fa8264be2402db56033",
+    "canonical_data_sha256": "505a0cbb54e24e5351ae3c928552f4f442e79be1dd0b87a1d4f2649291bad810",
+    "canonical_ledger_sha256": "0e483d2ce506e19c248d297fee5e808da47586cc4470dc802ee4d432e9d41d1d",
+    "plugin_pycache_present": false,
+    "project_files": [
+      "README.txt"
+    ]
+  }
+}

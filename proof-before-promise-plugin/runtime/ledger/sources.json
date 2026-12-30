@@ -1,0 +1,11 @@
+{
+  "_about": "Every file in data/ with the party that authored it. Vendor-authored statements are assertions unless independently corroborated.",
+  "sources": {
+    "contract_terms.md": {"title": "Standard contract extract", "party": "vendor"},
+    "internal_policy.md": {"title": "Northstar high-impact AI procurement policy", "party": "buyer"},
+    "model_card.md": {"title": "Model card extract", "party": "vendor"},
+    "security_note.md": {"title": "Security and privacy note", "party": "vendor"},
+    "use_case.md": {"title": "Proposed internal use case", "party": "buyer"},
+    "vendor_pitch.md": {"title": "Vendor pitch", "party": "vendor"}
+  }
+}

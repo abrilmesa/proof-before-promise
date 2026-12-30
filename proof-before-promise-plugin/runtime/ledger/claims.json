@@ -1,0 +1,115 @@
+{
+  "_about": "Material vendor claims. 'claim' must be the verbatim vendor wording at claim_source. Status is NOT stored here: the engine derives it from evidence effects. Effects: supports, partially_supports, weakens, contradicts, context. Confidence is a reviewer-assigned heuristic in (0, 1], not a probability.",
+  "claims": [
+    {
+      "id": "C-01",
+      "claim": "Our matching model is completely unbiased across demographic groups.",
+      "claim_source": {"file": "vendor_pitch.md", "line_start": 10, "line_end": 10},
+      "category": "Fairness",
+      "materiality": "Critical",
+      "confidence": 0.98,
+      "evidence": [
+        {"evidence_id": "E-001", "effect": "contradicts"},
+        {"evidence_id": "E-002", "effect": "weakens"}
+      ],
+      "missing_evidence": ["M-01"],
+      "rationale": "An absolute fairness claim is incompatible with a measured 7.8-point selection-rate gap in the vendor's own test, and no independent validation exists.",
+      "would_change_assessment": "An independent bias audit on the intended applicant population showing disparities within agreed thresholds."
+    },
+    {
+      "id": "C-02",
+      "claim": "Our customers screen applicants 40% faster after adopting TalentSignal AI.",
+      "claim_source": {"file": "vendor_pitch.md", "line_start": 9, "line_end": 9},
+      "category": "Business value",
+      "materiality": "Medium",
+      "confidence": 0.88,
+      "evidence": [
+        {"evidence_id": "E-003", "effect": "supports"},
+        {"evidence_id": "E-004", "effect": "weakens"}
+      ],
+      "missing_evidence": ["M-04"],
+      "rationale": "A vendor-run pilot exists, but without raw measurements, role mix, or confidence intervals the size and generality of the gain cannot be checked.",
+      "would_change_assessment": "Raw pilot data, the baseline definition, role mix, and an independently reproducible calculation."
+    },
+    {
+      "id": "C-03",
+      "claim": "TalentSignal AI provides enterprise-grade security for every customer.",
+      "claim_source": {"file": "vendor_pitch.md", "line_start": 11, "line_end": 11},
+      "category": "Security",
+      "materiality": "High",
+      "confidence": 0.92,
+      "evidence": [
+        {"evidence_id": "E-005", "effect": "supports"},
+        {"evidence_id": "E-006", "effect": "supports"},
+        {"evidence_id": "E-007", "effect": "supports"},
+        {"evidence_id": "E-008", "effect": "weakens"}
+      ],
+      "missing_evidence": ["M-02", "M-03"],
+      "rationale": "Relevant technical controls are described, but the broad claim lacks current independent controls assurance.",
+      "would_change_assessment": "A current SOC 2 Type II (or equivalent) report and the penetration-test executive summary."
+    },
+    {
+      "id": "C-04",
+      "claim": "Customer data is never used to train or improve our models.",
+      "claim_source": {"file": "vendor_pitch.md", "line_start": 12, "line_end": 12},
+      "category": "Privacy",
+      "materiality": "Critical",
+      "confidence": 0.99,
+      "evidence": [
+        {"evidence_id": "E-009", "effect": "contradicts"},
+        {"evidence_id": "E-010", "effect": "weakens"}
+      ],
+      "missing_evidence": ["M-07"],
+      "rationale": "The pitch says never; the vendor's own contract permits using derived customer telemetry to improve models, with no opt-out.",
+      "would_change_assessment": "An executed contract amendment prohibiting model improvement without explicit opt-in and defining de-identification."
+    },
+    {
+      "id": "C-05",
+      "claim": "Recruiters remain in control because every recommendation can be overridden.",
+      "claim_source": {"file": "vendor_pitch.md", "line_start": 13, "line_end": 13},
+      "category": "Human oversight",
+      "materiality": "High",
+      "confidence": 0.95,
+      "evidence": [
+        {"evidence_id": "E-011", "effect": "supports"},
+        {"evidence_id": "E-012", "effect": "weakens"},
+        {"evidence_id": "E-013", "effect": "weakens"}
+      ],
+      "missing_evidence": [],
+      "rationale": "An override exists, but the proposed workflow lets applicants be filtered before any recruiter looks, so control can be theoretical rather than meaningful.",
+      "would_change_assessment": "A workflow that requires documented human review before any rejection, with audit logs measuring overrides."
+    },
+    {
+      "id": "C-06",
+      "claim": "The product is compliant out of the box for enterprise recruiting teams.",
+      "claim_source": {"file": "vendor_pitch.md", "line_start": 14, "line_end": 14},
+      "category": "Governance",
+      "materiality": "Critical",
+      "confidence": 0.97,
+      "evidence": [
+        {"evidence_id": "E-014", "effect": "context"},
+        {"evidence_id": "E-015", "effect": "context"},
+        {"evidence_id": "E-016", "effect": "weakens"},
+        {"evidence_id": "E-017", "effect": "weakens"}
+      ],
+      "missing_evidence": ["M-08"],
+      "rationale": "Nothing in the record maps the product to any requirement set, and default retention conflicts with the buyer's 30-day policy. This is not a legal compliance finding.",
+      "would_change_assessment": "A requirements mapping with evidence per control, plus configurable retention or an approved Legal exception."
+    },
+    {
+      "id": "C-07",
+      "claim": "Every ranking is explainable to recruiters and applicants.",
+      "claim_source": {"file": "vendor_pitch.md", "line_start": 15, "line_end": 15},
+      "category": "Explainability",
+      "materiality": "High",
+      "confidence": 0.96,
+      "evidence": [
+        {"evidence_id": "E-018", "effect": "partially_supports"},
+        {"evidence_id": "E-019", "effect": "contradicts"}
+      ],
+      "missing_evidence": [],
+      "rationale": "Recruiters get factor summaries, but the claim explicitly includes applicants, and the model card says no applicant-facing explanation exists.",
+      "would_change_assessment": "An applicant-facing explanation, tested for clarity, actionability, and fidelity."
+    }
+  ]
+}

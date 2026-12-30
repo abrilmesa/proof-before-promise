@@ -1,0 +1,39 @@
+{
+  "about": "Privacy-safe distribution copy. In each listed file, every occurrence of the absolute project-root path was replaced with the literal <PROJECT_ROOT>; no other byte changed. The canonical, unredacted reports remain in the source repository, and canonical_sha256 matches the hashes recorded in the run's record.json.",
+  "placeholder": "<PROJECT_ROOT>",
+  "total_replacements": 9,
+  "files": [
+    {
+      "path": "runs/2026-11-13-PBP-2026-001-decision-room/reports/2-skeptic.md",
+      "canonical_sha256": "fa5862dff52f72cbf767344a587c427fbf71fecc84c212f3091ef3fd8ca81171",
+      "redacted_sha256": "efcaa513c2db8a8abd2d26af6409a7f558d1d6bb39fbd3e548bedd0e5245be43",
+      "placeholder": "<PROJECT_ROOT>",
+      "replacements": 1,
+      "reason": "The agent listed the files it read by absolute path, which exposes the author's local username and folders. Only that path is replaced; the report is otherwise verbatim."
+    },
+    {
+      "path": "runs/2026-11-13-PBP-2026-001-decision-room/reports/3-decision-officer.md",
+      "canonical_sha256": "fd5196fea3b35bfc472ae45aed5d6fbd2e39edca927fc12f6b3b8f8abebeb5e6",
+      "redacted_sha256": "77b0ffe8fcd98d53d2cb5f758ef524db2ed9846501dbd302c3080f0816b89003",
+      "placeholder": "<PROJECT_ROOT>",
+      "replacements": 2,
+      "reason": "The agent listed the files it read by absolute path, which exposes the author's local username and folders. Only that path is replaced; the report is otherwise verbatim."
+    },
+    {
+      "path": "runs/2026-11-13-PBP-2026-001-decision-room/reports/4-claim-auditor.md",
+      "canonical_sha256": "a96987f41847f3661a3cf88605c632f501cf4372304156878d7998c2699f9ee9",
+      "redacted_sha256": "e656a7aaf9b59b36be3cacb74d0650f2db75a7e30ec66a7aea5c38306deef6ba",
+      "placeholder": "<PROJECT_ROOT>",
+      "replacements": 3,
+      "reason": "The agent listed the files it read by absolute path, which exposes the author's local username and folders. Only that path is replaced; the report is otherwise verbatim."
+    },
+    {
+      "path": "runs/2026-11-13-PBP-2026-001-decision-room/superseded/4-claim-auditor.initial.md",
+      "canonical_sha256": "199e13cb224d13f2e82d81dc42051c45266c283a050ccfc8c5e94f78495a4dee",
+      "redacted_sha256": "059efc9930a66497a22e36449edaffadbc6b1c6eaafda204c1a36f384963dbea",
+      "placeholder": "<PROJECT_ROOT>",
+      "replacements": 3,
+      "reason": "The agent listed the files it read by absolute path, which exposes the author's local username and folders. Only that path is replaced; the report is otherwise verbatim."
+    }
+  ]
+}

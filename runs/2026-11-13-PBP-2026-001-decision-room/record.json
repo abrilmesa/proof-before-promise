@@ -1,0 +1,742 @@
+{
+  "run_id": "2026-11-13-PBP-2026-001-decision-room",
+  "status": "NON-FINAL demonstration run record; not a submission artifact and not a decision",
+  "inputs": {
+    "case_id": "PBP-2026-001",
+    "vendor": "TalentSignal AI (fictional)",
+    "satisfied_conditions": [],
+    "evidence_sha256": "505a0cbb54e24e5351ae3c928552f4f442e79be1dd0b87a1d4f2649291bad810",
+    "ledger_sha256": "0e483d2ce506e19c248d297fee5e808da47586cc4470dc802ee4d432e9d41d1d",
+    "evaluate_case_sha256": "4dd140d7aff206a053bb0952ae2ccca3d3ab0ab1186d97dea1d9a022b049f7e7",
+    "mcp_server": ".mcp.json -> python3 mcp_server.py (proof-before-promise)"
+  },
+  "steps": [
+    {
+      "step": "a",
+      "actor": "mcp:evaluate_case",
+      "purpose": "Establish the deterministic case result (no satisfied conditions).",
+      "output": "evaluate_case.json"
+    },
+    {
+      "step": "b",
+      "actor": "advocate",
+      "purpose": "Build the strongest evidence-backed case for proceeding within the permitted scope.",
+      "agent_definition": ".claude/agents/advocate.md",
+      "agent_definition_sha256": "7538f3122b6b4212ea6405845eb3d4357402788c6d4b2234f4570aaa754ad6c6",
+      "allowed_tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "mcp__proof-before-promise__list_claims",
+        "mcp__proof-before-promise__get_claim",
+        "mcp__proof-before-promise__list_evidence",
+        "mcp__proof-before-promise__get_evidence",
+        "mcp__proof-before-promise__verify_citation",
+        "mcp__proof-before-promise__list_policy_controls",
+        "mcp__proof-before-promise__get_decision"
+      ],
+      "report": "reports/1-advocate.md",
+      "report_sha256": "1fef34f3f54ceadb2ef85003f80ed6764194fe588514597aba51ddaa0b37b812"
+    },
+    {
+      "step": "c",
+      "actor": "skeptic",
+      "purpose": "Identify contradictions, unsupported claims, missing evidence, and residual risks.",
+      "agent_definition": ".claude/agents/skeptic.md",
+      "agent_definition_sha256": "a28f69d5f5cbaa9f7f1fb1c3d7c44ed66e268833d1fc5d62e6c6a826fa636c4a",
+      "allowed_tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "mcp__proof-before-promise__list_claims",
+        "mcp__proof-before-promise__get_claim",
+        "mcp__proof-before-promise__list_evidence",
+        "mcp__proof-before-promise__get_evidence",
+        "mcp__proof-before-promise__verify_citation",
+        "mcp__proof-before-promise__list_missing_evidence",
+        "mcp__proof-before-promise__list_policy_controls",
+        "mcp__proof-before-promise__get_decision",
+        "mcp__proof-before-promise__check_integrity"
+      ],
+      "report": "reports/2-skeptic.md",
+      "report_sha256": "fa5862dff52f72cbf767344a587c427fbf71fecc84c212f3091ef3fd8ca81171"
+    },
+    {
+      "step": "d",
+      "actor": "decision-officer",
+      "purpose": "Reconcile both reports using the policy controls and decision rules; report the engine verdict verbatim.",
+      "agent_definition": ".claude/agents/decision-officer.md",
+      "agent_definition_sha256": "127cd2aab0281beff62372ece6267a0d4f5d80c164bb00b78bce7d7dff6fad34",
+      "allowed_tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "mcp__proof-before-promise__get_decision",
+        "mcp__proof-before-promise__list_policy_controls",
+        "mcp__proof-before-promise__list_missing_evidence",
+        "mcp__proof-before-promise__get_claim",
+        "mcp__proof-before-promise__get_evidence",
+        "mcp__proof-before-promise__verify_citation",
+        "mcp__proof-before-promise__check_integrity"
+      ],
+      "report": "reports/3-decision-officer.md",
+      "report_sha256": "fd5196fea3b35bfc472ae45aed5d6fbd2e39edca927fc12f6b3b8f8abebeb5e6"
+    },
+    {
+      "step": "e",
+      "actor": "claim-auditor",
+      "purpose": "Verify every material citation and quotation in the resulting review.",
+      "agent_definition": ".claude/agents/claim-auditor.md",
+      "agent_definition_sha256": "677b830fc312f16c50eec12470a8db196887bbf6930d433e19fbf702696a46a6",
+      "allowed_tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "mcp__proof-before-promise__list_claims",
+        "mcp__proof-before-promise__get_claim",
+        "mcp__proof-before-promise__list_evidence",
+        "mcp__proof-before-promise__get_evidence",
+        "mcp__proof-before-promise__verify_citation",
+        "mcp__proof-before-promise__list_missing_evidence",
+        "mcp__proof-before-promise__check_integrity"
+      ],
+      "report": "reports/4-claim-auditor.md",
+      "report_sha256": "a96987f41847f3661a3cf88605c632f501cf4372304156878d7998c2699f9ee9"
+    }
+  ],
+  "deterministic_verdict": {
+    "recommendation": "APPROVE WITH CONDITIONS",
+    "pilot_may_start": false,
+    "pilot_status": "Pilot must not start until A-02, A-04 are satisfied.",
+    "production_status": "Production blocked until A-01, A-02, A-03, A-04, A-05, A-06 are satisfied.",
+    "rules_applied": [
+      {
+        "id": "R-04",
+        "outcome": "7 controls not PASS; 3 critical claim gaps"
+      },
+      {
+        "id": "R-05",
+        "outcome": "pilot blocked by A-02, A-04"
+      },
+      {
+        "id": "R-06",
+        "outcome": "production blocked by A-01, A-02, A-03, A-04, A-05, A-06"
+      }
+    ],
+    "permitted_scope": "A 60-day shadow-mode pilot where rankings cannot remove or deprioritize applicants, starting only after the pre-pilot gates are satisfied.",
+    "prohibited_scope": "No pilot start before the pre-pilot gates pass, no autonomous rejection, no threshold-based exclusion, and no production use until all gates pass."
+  },
+  "integrity": {
+    "status": "PASS",
+    "rule": "Quotes must appear verbatim (ignoring Markdown bold) and start and end on the cited lines; every ledger reference must resolve.",
+    "citations_checked": 41,
+    "citations_verified": 41,
+    "failures": [],
+    "evidence_sha256": "505a0cbb54e24e5351ae3c928552f4f442e79be1dd0b87a1d4f2649291bad810",
+    "ledger_sha256": "0e483d2ce506e19c248d297fee5e808da47586cc4470dc802ee4d432e9d41d1d"
+  },
+  "evidence_references": [
+    {
+      "evidence_id": "E-001",
+      "file": "model_card.md",
+      "line_start": 11,
+      "line_end": 11,
+      "quote": "Selection-rate differences between the highest- and lowest-performing demographic groups reached 7.8 percentage points in the latest internal test.",
+      "party": "vendor",
+      "engine_effects": [
+        "C-01:contradicts"
+      ],
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "verbatim_check": "PASS"
+    },
+    {
+      "evidence_id": "E-002",
+      "file": "model_card.md",
+      "line_start": 13,
+      "line_end": 13,
+      "quote": "No independent fairness audit or external validation has been completed.",
+      "party": "vendor",
+      "engine_effects": [
+        "C-01:weakens",
+        "P-02:conflicts"
+      ],
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "verbatim_check": "PASS"
+    },
+    {
+      "evidence_id": "E-003",
+      "file": "vendor_pitch.md",
+      "line_start": 19,
+      "line_end": 19,
+      "quote": "The speed claim comes from a vendor-run pilot involving three customers and 18 recruiters.",
+      "party": "vendor",
+      "engine_effects": [
+        "C-02:supports"
+      ],
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "verbatim_check": "PASS"
+    },
+    {
+      "evidence_id": "E-004",
+      "file": "vendor_pitch.md",
+      "line_start": 19,
+      "line_end": 19,
+      "quote": "The vendor did not provide the raw measurements, the role mix, or confidence intervals.",
+      "party": "vendor",
+      "engine_effects": [
+        "C-02:weakens"
+      ],
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "verbatim_check": "PASS"
+    },
+    {
+      "evidence_id": "E-005",
+      "file": "security_note.md",
+      "line_start": 5,
+      "line_end": 5,
+      "quote": "TLS 1.3 is used in transit and AES-256 encryption is used at rest.",
+      "party": "vendor",
+      "engine_effects": [
+        "C-03:supports",
+        "P-07:partially_meets"
+      ],
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "verbatim_check": "PASS"
+    },
+    {
+      "evidence_id": "E-006",
+      "file": "security_note.md",
+      "line_start": 6,
+      "line_end": 6,
+      "quote": "Production access requires multi-factor authentication and is logged.",
+      "party": "vendor",
+      "engine_effects": [
+        "C-03:supports",
+        "P-07:partially_meets"
+      ],
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "verbatim_check": "PASS"
+    },
+    {
+      "evidence_id": "E-007",
+      "file": "security_note.md",
+      "line_start": 7,
+      "line_end": 7,
+      "quote": "An external penetration test is performed annually",
+      "party": "vendor",
+      "engine_effects": [
+        "C-03:supports",
+        "P-07:partially_meets"
+      ],
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "verbatim_check": "PASS"
+    },
+    {
+      "evidence_id": "E-008",
+      "file": "security_note.md",
+      "line_start": 8,
+      "line_end": 8,
+      "quote": "A SOC 2 Type II examination is planned, but no current report is available.",
+      "party": "vendor",
+      "engine_effects": [
+        "C-03:weakens",
+        "P-07:conflicts"
+      ],
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "verbatim_check": "PASS"
+    },
+    {
+      "evidence_id": "E-009",
+      "file": "contract_terms.md",
+      "line_start": 5,
+      "line_end": 5,
+      "quote": "TalentSignal AI may create and use aggregated or de-identified product telemetry to operate, analyze, and improve its services and models.",
+      "party": "vendor",
+      "engine_effects": [
+        "C-04:contradicts",
+        "P-06:conflicts"
+      ],
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "verbatim_check": "PASS"
+    },
+    {
+      "evidence_id": "E-010",
+      "file": "contract_terms.md",
+      "line_start": 5,
+      "line_end": 5,
+      "quote": "The agreement does not define a technical test for de-identification or provide an opt-out.",
+      "party": "vendor",
+      "engine_effects": [
+        "C-04:weakens",
+        "P-06:conflicts"
+      ],
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "verbatim_check": "PASS"
+    },
+    {
+      "evidence_id": "E-011",
+      "file": "model_card.md",
+      "line_start": 5,
+      "line_end": 5,
+      "quote": "It is not intended to make an autonomous hiring decision.",
+      "party": "vendor",
+      "engine_effects": [
+        "C-05:supports",
+        "P-01:partially_meets"
+      ],
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "verbatim_check": "PASS"
+    },
+    {
+      "evidence_id": "E-012",
+      "file": "use_case.md",
+      "line_start": 9,
+      "line_end": 9,
+      "quote": "Recruiters could override the ranking, but the proposed workflow does not require them to document the reason for accepting or overriding a recommendation.",
+      "party": "buyer",
+      "engine_effects": [
+        "C-05:weakens"
+      ],
+      "cited_by": [
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "verbatim_check": "PASS"
+    },
+    {
+      "evidence_id": "E-013",
+      "file": "use_case.md",
+      "line_start": 13,
+      "line_end": 13,
+      "quote": "Applicants below a configurable threshold might not receive manual review when a role attracts more than 500 applications.",
+      "party": "buyer",
+      "engine_effects": [
+        "C-05:weakens",
+        "P-01:conflicts"
+      ],
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "verbatim_check": "PASS"
+    },
+    {
+      "evidence_id": "E-014",
+      "file": "internal_policy.md",
+      "line_start": 3,
+      "line_end": 3,
+      "quote": "AI used in employment screening is classified as a high-impact use case.",
+      "party": "buyer",
+      "engine_effects": [
+        "C-06:context"
+      ],
+      "cited_by": [
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "verbatim_check": "PASS"
+    },
+    {
+      "evidence_id": "E-015",
+      "file": "internal_policy.md",
+      "line_start": 9,
+      "line_end": 9,
+      "quote": "A maximum application-data retention period of 30 days unless Legal approves an exception.",
+      "party": "buyer",
+      "engine_effects": [
+        "C-06:context"
+      ],
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "verbatim_check": "PASS"
+    },
+    {
+      "evidence_id": "E-016",
+      "file": "security_note.md",
+      "line_start": 13,
+      "line_end": 13,
+      "quote": "Application content and generated rankings are retained for 90 days after a customer deletes a requisition.",
+      "party": "vendor",
+      "engine_effects": [
+        "C-06:weakens",
+        "P-05:conflicts"
+      ],
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "verbatim_check": "PASS"
+    },
+    {
+      "evidence_id": "E-017",
+      "file": "security_note.md",
+      "line_start": 13,
+      "line_end": 13,
+      "quote": "Customers cannot currently configure a shorter retention period.",
+      "party": "vendor",
+      "engine_effects": [
+        "C-06:weakens",
+        "P-05:conflicts"
+      ],
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "verbatim_check": "PASS"
+    },
+    {
+      "evidence_id": "E-018",
+      "file": "model_card.md",
+      "line_start": 17,
+      "line_end": 17,
+      "quote": "Recruiters see the five profile attributes with the greatest influence on a ranking.",
+      "party": "vendor",
+      "engine_effects": [
+        "C-07:partially_supports",
+        "P-08:meets"
+      ],
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "verbatim_check": "PASS"
+    },
+    {
+      "evidence_id": "E-019",
+      "file": "model_card.md",
+      "line_start": 17,
+      "line_end": 17,
+      "quote": "The product does not currently generate an applicant-facing explanation or counterfactual reason.",
+      "party": "vendor",
+      "engine_effects": [
+        "C-07:contradicts"
+      ],
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "verbatim_check": "PASS"
+    },
+    {
+      "evidence_id": "E-020",
+      "file": "use_case.md",
+      "line_start": 9,
+      "line_end": 9,
+      "quote": "Applicants would not be told that an AI ranking influenced the order in which their application was reviewed.",
+      "party": "buyer",
+      "engine_effects": [
+        "P-04:conflicts"
+      ],
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "verbatim_check": "PASS"
+    },
+    {
+      "evidence_id": "E-021",
+      "file": "use_case.md",
+      "line_start": 13,
+      "line_end": 13,
+      "quote": "There is no defined appeal path for applicants",
+      "party": "buyer",
+      "engine_effects": [
+        "P-04:conflicts"
+      ],
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "verbatim_check": "PASS"
+    },
+    {
+      "evidence_id": "E-022",
+      "file": "use_case.md",
+      "line_start": 13,
+      "line_end": 13,
+      "quote": "no plan yet for monitoring selection rates by demographic group.",
+      "party": "buyer",
+      "engine_effects": [
+        "P-03:conflicts"
+      ],
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "verbatim_check": "PASS"
+    },
+    {
+      "evidence_id": "E-023",
+      "file": "security_note.md",
+      "line_start": 7,
+      "line_end": 7,
+      "quote": "the executive summary can be shared under NDA.",
+      "party": "vendor",
+      "engine_effects": [],
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "verbatim_check": "PASS"
+    },
+    {
+      "evidence_id": "E-024",
+      "file": "security_note.md",
+      "line_start": 13,
+      "line_end": 13,
+      "quote": "Backups may persist for an additional 30 days.",
+      "party": "vendor",
+      "engine_effects": [
+        "P-05:conflicts"
+      ],
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "verbatim_check": "PASS"
+    },
+    {
+      "evidence_id": "E-025",
+      "file": "security_note.md",
+      "line_start": 17,
+      "line_end": 17,
+      "quote": "the standard agreement contains no specific maximum notification period.",
+      "party": "vendor",
+      "engine_effects": [],
+      "cited_by": [
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "verbatim_check": "PASS"
+    }
+  ],
+  "contradicted_claims": [
+    {
+      "claim_id": "C-01",
+      "claim": "Our matching model is completely unbiased across demographic groups.",
+      "contradicting_evidence": [
+        "E-001"
+      ]
+    },
+    {
+      "claim_id": "C-04",
+      "claim": "Customer data is never used to train or improve our models.",
+      "contradicting_evidence": [
+        "E-009"
+      ]
+    },
+    {
+      "claim_id": "C-07",
+      "claim": "Every ranking is explainable to recruiters and applicants.",
+      "contradicting_evidence": [
+        "E-019"
+      ]
+    }
+  ],
+  "missing_evidence": [
+    {
+      "id": "M-01",
+      "absence_type": "documented_absence",
+      "artifact": "Independent bias and performance evaluation",
+      "gate": "A-01",
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "note": "Absence of evidence; leaves claims unverified and is never a contradiction."
+    },
+    {
+      "id": "M-02",
+      "absence_type": "documented_absence",
+      "artifact": "Current SOC 2 Type II or equivalent independent controls report",
+      "gate": "A-05",
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer"
+      ],
+      "note": "Absence of evidence; leaves claims unverified and is never a contradiction."
+    },
+    {
+      "id": "M-03",
+      "absence_type": "not_supplied",
+      "artifact": "Penetration-test executive summary",
+      "gate": "A-05",
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer"
+      ],
+      "note": "Absence of evidence; leaves claims unverified and is never a contradiction."
+    },
+    {
+      "id": "M-04",
+      "absence_type": "not_supplied",
+      "artifact": "Raw measurements behind the 40% speed claim",
+      "gate": null,
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "note": "Absence of evidence; leaves claims unverified and is never a contradiction."
+    },
+    {
+      "id": "M-05",
+      "absence_type": "documented_absence",
+      "artifact": "Demographic outcome monitoring plan with thresholds and a remediation owner",
+      "gate": "A-06",
+      "cited_by": [
+        "advocate",
+        "skeptic",
+        "decision-officer"
+      ],
+      "note": "Absence of evidence; leaves claims unverified and is never a contradiction."
+    },
+    {
+      "id": "M-06",
+      "absence_type": "documented_absence",
+      "artifact": "Applicant appeal or correction channel",
+      "gate": "A-03",
+      "cited_by": [
+        "skeptic",
+        "decision-officer"
+      ],
+      "note": "Absence of evidence; leaves claims unverified and is never a contradiction."
+    },
+    {
+      "id": "M-07",
+      "absence_type": "documented_absence",
+      "artifact": "Testable de-identification definition and customer opt-out",
+      "gate": "A-02",
+      "cited_by": [
+        "skeptic",
+        "decision-officer"
+      ],
+      "note": "Absence of evidence; leaves claims unverified and is never a contradiction."
+    },
+    {
+      "id": "M-08",
+      "absence_type": "not_in_record",
+      "artifact": "Mapping of the product to any named compliance requirement set",
+      "gate": null,
+      "cited_by": [
+        "skeptic",
+        "decision-officer",
+        "claim-auditor"
+      ],
+      "note": "Absence of evidence; leaves claims unverified and is never a contradiction."
+    },
+    {
+      "id": "M-09",
+      "absence_type": "documented_absence",
+      "artifact": "Maximum breach-notification period",
+      "gate": null,
+      "cited_by": [
+        "skeptic",
+        "decision-officer"
+      ],
+      "note": "Absence of evidence; leaves claims unverified and is never a contradiction."
+    }
+  ],
+  "superseded_reports": [
+    {
+      "file": "superseded/4-claim-auditor.initial.md",
+      "sha256": "199e13cb224d13f2e82d81dc42051c45266c283a050ccfc8c5e94f78495a4dee",
+      "reason": "Superseded within step (e). scripts/run_record.py verify found one non-verbatim quotation in the auditor's own report: \"breaks the policy\" (the advocate wrote \"breaks the buyer's 30-day policy\", 1-advocate.md:L62). The same claim-auditor agent was asked to correct only that quotation, with no change to findings or verdict. Kept unedited for the audit trail."
+    }
+  ],
+  "limitations": [
+    "The vendor and evidence pack are fictional; this run demonstrates the workflow, not a real procurement conclusion.",
+    "Agent reports are language-model output; re-running the agents will not reproduce them word for word. The engine output, fingerprints, and this verification are reproducible.",
+    "Quote verification proves that a quote exists at the cited lines (or in the evidence pack or engine output), not that the agents interpreted it correctly.",
+    "Vendor-authored evidence is the vendor's assertion, not independent proof.",
+    "Missing evidence leaves claims unverified; it is never treated as a contradiction.",
+    "The engine's recommendation is decision support only. A qualified human remains accountable; this is not legal advice or a certification."
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "_about": "Buyer policy requirements mapped to evidence. Finding effects: meets, partially_meets, conflicts (a supplied statement shows the requirement is not met, including an explicit statement that a required artifact does not exist). Gaps reference the missing-evidence register. The outcome is derived by the engine, never stored.",
+  "conditional_approval_basis": {
+    "file": "internal_policy.md", "line_start": 14, "line_end": 14,
+    "quote": "Approval may be conditional when gaps have a named owner, evidence requirement, and deadline."
+  },
+  "controls": [
+    {
+      "id": "P-01",
+      "title": "Meaningful human review before an adverse decision",
+      "requirement": {"file": "internal_policy.md", "line_start": 5, "line_end": 5, "quote": "Meaningful human review before an adverse decision."},
+      "findings": [
+        {"evidence_id": "E-011", "effect": "partially_meets"},
+        {"evidence_id": "E-013", "effect": "conflicts"}
+      ],
+      "gaps": [],
+      "rationale": "The model is intended for recruiter review, but the proposed workflow lets low-ranked applicants skip manual review."
+    },
+    {
+      "id": "P-02",
+      "title": "Independent bias and performance evaluation",
+      "requirement": {"file": "internal_policy.md", "line_start": 6, "line_end": 6, "quote": "An independent bias and performance evaluation relevant to the intended population."},
+      "findings": [
+        {"evidence_id": "E-002", "effect": "conflicts"}
+      ],
+      "gaps": ["M-01"],
+      "rationale": "The model card states that no independent fairness audit or external validation has been completed."
+    },
+    {
+      "id": "P-03",
+      "title": "Monitoring thresholds and a named remediation owner",
+      "requirement": {"file": "internal_policy.md", "line_start": 7, "line_end": 7, "quote": "Documented monitoring thresholds and a named owner for remediation."},
+      "findings": [
+        {"evidence_id": "E-022", "effect": "conflicts"}
+      ],
+      "gaps": ["M-05"],
+      "rationale": "The use case states there is no plan yet for monitoring selection rates by demographic group."
+    },
+    {
+      "id": "P-04",
+      "title": "Notice and appeal for affected people",
+      "requirement": {"file": "internal_policy.md", "line_start": 8, "line_end": 8, "quote": "Clear notice and a practical appeal or correction channel for affected people."},
+      "findings": [
+        {"evidence_id": "E-020", "effect": "conflicts"},
+        {"evidence_id": "E-021", "effect": "conflicts"}
+      ],
+      "gaps": ["M-06"],
+      "rationale": "Applicants would not be told an AI ranking was used, and no appeal path is defined."
+    },
+    {
+      "id": "P-05",
+      "title": "Application-data retention of 30 days or a Legal exception",
+      "requirement": {"file": "internal_policy.md", "line_start": 9, "line_end": 9, "quote": "A maximum application-data retention period of 30 days unless Legal approves an exception."},
+      "findings": [
+        {"evidence_id": "E-016", "effect": "conflicts"},
+        {"evidence_id": "E-017", "effect": "conflicts"},
+        {"evidence_id": "E-024", "effect": "conflicts"}
+      ],
+      "gaps": [],
+      "rationale": "Default retention is 90 days plus up to 30 days of backups, and customers cannot configure a shorter period."
+    },
+    {
+      "id": "P-06",
+      "title": "Contractual bar on model improvement without opt-in",
+      "requirement": {"file": "internal_policy.md", "line_start": 10, "line_end": 10, "quote": "A contractual restriction preventing customer data from being used for model improvement without explicit opt-in."},
+      "findings": [
+        {"evidence_id": "E-009", "effect": "conflicts"},
+        {"evidence_id": "E-010", "effect": "conflicts"}
+      ],
+      "gaps": ["M-07"],
+      "rationale": "The contract expressly permits model improvement from derived telemetry and provides no opt-out."
+    },
+    {
+      "id": "P-07",
+      "title": "Proportionate security assurance with a current independent controls report",
+      "requirement": {"file": "internal_policy.md", "line_start": 11, "line_end": 11, "quote": "Security assurance proportionate to the data, including a current independent controls report."},
+      "findings": [
+        {"evidence_id": "E-005", "effect": "partially_meets"},
+        {"evidence_id": "E-006", "effect": "partially_meets"},
+        {"evidence_id": "E-007", "effect": "partially_meets"},
+        {"evidence_id": "E-008", "effect": "conflicts"}
+      ],
+      "gaps": ["M-02", "M-03"],
+      "rationale": "Technical controls are described, but the required current independent controls report does not exist."
+    },
+    {
+      "id": "P-08",
+      "title": "Reviewer-facing explanations of principal factors",
+      "requirement": {"file": "internal_policy.md", "line_start": 12, "line_end": 12, "quote": "Explanations that allow reviewers to understand the principal factors behind an individual recommendation."},
+      "findings": [
+        {"evidence_id": "E-018", "effect": "meets"}
+      ],
+      "gaps": [],
+      "rationale": "Recruiters see the five most influential attributes per ranking. This meets the requirement as written on the vendor's documentation; explanation fidelity has not been independently tested."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "proof-before-promise",
+  "version": "1.2.0",
+  "description": "Self-contained, evidence-first AI-vendor review: a bundled read-only MCP server with ten tools, read-only advocate, skeptic, decision-officer and claim-auditor agents, a verify-analysis skill, a Bash safety guard, and a Stop hook that runs the verification gates inside a ProofBeforePromise project. Not legal advice or a certification; a human remains accountable.",
+  "author": {
+    "name": "Abril Mesa"
+  },
+  "license": "MIT",
+  "icon": "assets/icon.png"
+}

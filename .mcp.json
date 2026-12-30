@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "proof-before-promise": {
+      "command": "python3",
+      "args": ["mcp_server.py"]
+    }
+  }
+}

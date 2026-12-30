@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ProofBeforePromise — competition write-up</title>
+<!-- Editable source of the competition write-up. Build the PDF with: python3 scripts/build_writeup.py
+     Every double-brace placeholder is filled from the live engine, run record, and test suite at build time. -->
+<style>
+  @page { size: A4; margin: 15mm 16mm 14mm; }
+  :root { --ink: #14201e; --soft: #3d4745; --forest: #124b40; --line: #d9d4c9; --tint: #dfeee7; --paper: #f6f2ea; --red: #9e3e36; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); font: 9.6pt/1.42 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  h1 { font-size: 20pt; line-height: 1.1; margin: 0 0 3pt; color: var(--forest); letter-spacing: -.01em; }
+  .subtitle { font-size: 11pt; color: var(--soft); margin: 0 0 4pt; }
+  .byline { font-size: 8.8pt; color: var(--soft); margin: 0 0 9pt; padding-bottom: 7pt; border-bottom: 1.5pt solid var(--forest); }
+  h2 { font-size: 11.5pt; color: var(--forest); margin: 9pt 0 3pt; break-after: avoid; }
+  p { margin: 0 0 5pt; }
+  ul { margin: 0 0 5pt; padding-left: 13pt; }
+  li { margin-bottom: 2pt; }
+  strong { font-weight: 650; }
+  code { font-family: Menlo, Consolas, monospace; font-size: 8.4pt; }
+  .result { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10pt; padding: 8pt 10pt; margin: 4pt 0 7pt; background: var(--tint); border-left: 4pt solid var(--forest); border-radius: 4pt; break-inside: avoid; }
+  .result .verdict { font-size: 13pt; font-weight: 800; color: var(--forest); margin: 0 0 2pt; }
+  .result p { margin: 0 0 2pt; font-size: 9pt; }
+  table { width: 100%; border-collapse: collapse; margin: 3pt 0 7pt; font-size: 8.8pt; }
+  tr { break-inside: avoid; }
+  th, td { text-align: left; vertical-align: top; padding: 3.5pt 5pt; border-bottom: .6pt solid var(--line); }
+  th { background: var(--paper); font-size: 8.4pt; text-transform: uppercase; letter-spacing: .04em; color: var(--soft); }
+  td:first-child { font-weight: 650; width: 25%; }
+  figure { margin: 4pt auto 7pt; width: 74%; break-inside: avoid; }
+  figure img { width: 100%; border: .6pt solid var(--line); border-radius: 3pt; display: block; }
+  figcaption { font-size: 8.4pt; color: var(--soft); margin-top: 2pt; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+  .callout { padding: 6pt 9pt; border: .8pt solid var(--line); border-left: 4pt solid var(--red); border-radius: 4pt; margin: 4pt 0 7pt; break-inside: avoid; }
+  .sources { font-size: 8.4pt; color: var(--soft); border-top: .6pt solid var(--line); padding-top: 4pt; margin-top: 8pt; }
+</style>
+</head>
+<body>
+
+<h1>ProofBeforePromise</h1>
+<p class="subtitle">An evidence-first decision room for high-stakes AI procurement, built with Claude Code</p>
+<p class="byline">Abril Mesa · Competition write-up · The case and vendor are fictional; the system supports, and does not replace, accountable human decisions.</p>
+
+<h2>1. The problem</h2>
+<p>Organizations now buy AI systems that make or shape decisions about people. Vendor material promises that a model is “completely unbiased”, that customer data is “never used” for training, and that the product is “compliant out of the box”. Procurement, legal and risk teams must decide quickly, yet the evidence that would prove or disprove those promises is scattered across pitches, model cards, security notes, contracts and internal policy. A fluent AI summary can make this worse: it can repeat a vendor assertion as if it were a finding. In hiring the stakes are explicit: the AI Act lists AI systems intended for the recruitment or selection of people among its high-risk use cases (Annex III, point 4(a)), and the European Commission’s AI Act Service Desk gives automated job-matching and ranking tools as an example, subject to the Article 6(3) exemptions [1].</p>
+
+<h2>2. The approach: proof before promise</h2>
+<p>ProofBeforePromise refuses to treat any claim as true until an exact excerpt proves it. The fictional case is <strong>TalentSignal AI</strong>, an applicant-ranking product. Its {{claims}} material claims are extracted verbatim and linked to a ledger of {{evidence_items}} evidence items. Each item is a quotation that must appear word for word at its cited lines, tagged with who wrote it (vendor or buyer) and its effect (supports, weakens, contradicts). Evidence that is absent is recorded separately in a missing-evidence register ({{missing}} entries in three types: documented absence, not supplied, not in the record) and can never make a claim “Contradicted”. Fixed, published rules then derive every claim status, every policy-control outcome, and the decision.</p>
+
+<div class="result">
+  <div>
+    <p class="verdict">{{recommendation}}</p>
+    <p>{{pilot_status}} {{production_status}} Even then, production needs approval by an accountable person (rule R-06).</p>
+    <p>Permitted: {{permitted_scope}}</p>
+  </div>
+  <div>
+    <p><strong>Claims:</strong> {{status_counts}}; {{fully_substantiated}}% fully substantiated.</p>
+    <p><strong>Policy controls:</strong> {{control_counts}} of {{controls}}.</p>
+    <p><strong>Citation integrity:</strong> {{integrity_status}}, {{citations_verified}}/{{citations_checked}} ledger citations verified at the exact cited lines ({{report_quotations}} quotation occurrences across the full report).</p>
+  </div>
+</div>
+
+<h2>3. How Claude is used — and what it is not trusted to do</h2>
+<p>The design separates what must be reproducible from what benefits from judgment. The decision itself is deterministic; Claude is used where challenge and reasoning add value, and every Claude output is checked by code.</p>
+<table>
+  <tr><th>Component</th><th>Nature</th><th>What it does</th></tr>
+  <tr><td>Engine and ledger</td><td>Deterministic</td><td>Derives statuses, control outcomes, gates and the recommendation from analyst inputs; identical output on every run, fingerprinted by SHA-256 of the evidence and ledger.</td></tr>
+  <tr><td>MCP server</td><td>Deterministic</td><td>Ten read-only tools (<code>evaluate_case</code>, <code>get_decision</code>, <code>verify_citation</code>, <code>list_missing_evidence</code> and others) expose the engine to Claude with strict schemas and structured errors.</td></tr>
+  <tr><td>Four Claude agents</td><td>Claude-generated</td><td>Advocate, Skeptic, Decision Officer and Claim Auditor. Each is read-only (no Bash, no write tools), must verify every quotation through MCP, and must treat vendor documents as assertion, not proof. The Decision Officer must repeat the engine’s verdict verbatim and may only advise humans.</td></tr>
+  <tr><td>Skill and hooks</td><td>Deterministic guardrails</td><td>The <code>verify-analysis</code> skill runs every gate and reviews the diff for weakened tests; a Stop hook blocks Claude from finishing while any check fails; a Bash guard refuses pushes to main and destructive commands.</td></tr>
+  <tr><td>Plugin</td><td>Packaging</td><td>A self-contained Claude Code plugin bundles the agents, skill, hooks, MCP server and evidence; it passes Claude Code’s strict validator and was loaded into an unrelated project with real Claude Code.</td></tr>
+</table>
+<p>Claude Code was also the development collaborator: the project began as a pre-Claude prototype, and each phase — citation integrity, the evidence ledger, hooks, the MCP server, agents, the plugin, the dashboard — was planned, implemented and verified with Claude Code under the project’s own rules.</p>
+
+<h2>4. The decision room in practice</h2>
+<p>The recorded run (<code>runs/</code>, kept verbatim and marked non-final) executed five steps in order: the deterministic <code>evaluate_case</code> call, then the Advocate, the Skeptic, the Decision Officer (given both reports), and the Claim Auditor. The Advocate argued for a tightly scoped shadow pilot while conceding every contradicted claim. The Skeptic, working independently, argued that even after the two pre-pilot gates the pilot lacks an agreed fairness threshold, a definition of “shadow mode”, and applicant notice. The Decision Officer reproduced the engine verdict exactly, upheld it under rules R-04 to R-06, and passed the Skeptic’s well-founded points to humans as advice instead of overriding the rules.</p>
+
+<figure>
+  <img src="../screenshots/01-decision-first-screen.png" alt="Dashboard first screen: APPROVE WITH CONDITIONS, pilot cannot start yet, production blocked, integrity PASS 41 of 41.">
+  <figcaption>Figure 1. The dashboard’s first screen, captured from the running application: the recommendation, why the pilot cannot start yet, permitted and prohibited scope, and integrity status.</figcaption>
+</figure>
+
+<div class="callout">
+  <p><strong>The safeguards caught real errors — including Claude’s own.</strong> The Claim Auditor re-verified every quotation and found three major problems in the Advocate’s report: an unsupported safety claim (“cannot harm applicants”), an overstated policy breach, and four claim names quoted in altered form. Then the deterministic run-record verifier (<code>scripts/run_record.py</code>) checked the auditor in turn and found that the auditor had itself misquoted the Advocate (“breaks the policy” instead of “breaks the buyer's 30-day policy”). The same agent corrected only that quotation; the original report is preserved with the reason. No agent report was edited to look better. The final record verifies {{run_quotes_verified}}/{{run_quotes_checked}} line-cited quotations and {{run_refs_verified}}/{{run_refs_checked}} evidence references.</p>
+</div>
+
+<h2>5. Validation and reproducibility</h2>
+<ul>
+  <li><strong>{{tests}} automated tests</strong>, all listed in a required-test manifest that a guard enforces: no test may be removed, skipped, or weakened.</li>
+  <li><strong>Two independent citation checkers</strong> (the engine’s and a separate script) verify every quotation verbatim at its cited lines; the evidence and ledger are fingerprinted, and the decision package is byte-identical across runs.</li>
+  <li><strong>Mutation checks:</strong> new checks were deliberately fed broken input during development to confirm they fail — for example a fabricated or misplaced quotation, a re-worded verdict, missing evidence presented as a contradiction, a plugin copy that drifted from its source, a removed focus outline, a deleted skip link, and a section menu that no longer fits a phone screen.</li>
+  <li><strong>Real-environment checks:</strong> the plugin was loaded into an unrelated project with Claude Code (12/12 checks: four agents, the skill, both hooks, ten tools, a valid and an invalid call, nothing modified); the dashboard was driven in headless Chrome at true widths of 320 to 1440 px, by keyboard, with reduced motion, in print, and with JavaScript disabled.</li>
+  <li><strong>A cold adversarial review</strong> by a fresh Claude agent with no build history scored the project against the competition criteria; its findings were acted on or recorded, including stale documentation it found.</li>
+</ul>
+
+<h2>6. Business value</h2>
+<p>For a procurement, legal or risk team the value is speed without credulity. In minutes the team sees which promises survive scrutiny, which are contradicted by the vendor’s own documents, what evidence is missing and who owes it, and the exact conditions under which a reversible pilot may begin. The output is a defensible record: every finding links to a verbatim source line, every rule is visible, and every gate has an owner, a phase deadline and an acceptance criterion. The same pattern — deterministic evidence rules, adversarial Claude review, and code that checks Claude — transfers to any high-stakes vendor claim, from security questionnaires to model cards.</p>
+
+<h2>7. Honest limitations</h2>
+<ul>
+  <li>The vendor, documents and case are fictional and small; nothing here is a real procurement conclusion, legal advice, or a certification.</li>
+  <li>Evidence effects in the ledger are analyst judgments. Code proves a quotation exists at its lines; it cannot prove the quotation was interpreted correctly.</li>
+  <li>Some report fields are fixed text in the engine rather than derived from evidence: the reviewer risk rating and risk scores, the headline, the three short perspective summaries, the stop conditions and the vendor questions. The dashboard labels these honestly; the real agent output is the recorded run.</li>
+  <li>Agent reports are language-model output: re-running them gives different wording. What is reproducible is the engine output, the fingerprints and the verification.</li>
+  <li>The Bash guard is a pattern checker, not a sandbox, and file-editing tools are not guarded; both are documented.</li>
+  <li>The recommendation must be reviewed and approved by accountable people in procurement, legal, security and the business.</li>
+</ul>
+
+<p class="sources">[1] European Commission, AI Act Service Desk, “Employment”, explaining Annex III point 4(a) of Regulation (EU) 2024/1689, “AI systems intended to be used for the recruitment or selection of natural persons”, with automated job-matching and ranking tools as an in-scope example and the Article 6(3) exemptions. https://ai-act-service-desk.ec.europa.eu/en/employment-0 (accessed 14 November 2026).</p>
+
+</body>
+</html>

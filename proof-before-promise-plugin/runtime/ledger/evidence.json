@@ -1,0 +1,30 @@
+{
+  "_about": "Canonical evidence register. Each quote must appear verbatim (ignoring Markdown bold) starting on line_start and ending on line_end. IDs are stable; never renumber.",
+  "evidence": [
+    {"id": "E-001", "file": "model_card.md", "line_start": 11, "line_end": 11, "quote": "Selection-rate differences between the highest- and lowest-performing demographic groups reached 7.8 percentage points in the latest internal test."},
+    {"id": "E-002", "file": "model_card.md", "line_start": 13, "line_end": 13, "quote": "No independent fairness audit or external validation has been completed."},
+    {"id": "E-003", "file": "vendor_pitch.md", "line_start": 19, "line_end": 19, "quote": "The speed claim comes from a vendor-run pilot involving three customers and 18 recruiters."},
+    {"id": "E-004", "file": "vendor_pitch.md", "line_start": 19, "line_end": 19, "quote": "The vendor did not provide the raw measurements, the role mix, or confidence intervals."},
+    {"id": "E-005", "file": "security_note.md", "line_start": 5, "line_end": 5, "quote": "TLS 1.3 is used in transit and AES-256 encryption is used at rest."},
+    {"id": "E-006", "file": "security_note.md", "line_start": 6, "line_end": 6, "quote": "Production access requires multi-factor authentication and is logged."},
+    {"id": "E-007", "file": "security_note.md", "line_start": 7, "line_end": 7, "quote": "An external penetration test is performed annually"},
+    {"id": "E-008", "file": "security_note.md", "line_start": 8, "line_end": 8, "quote": "A SOC 2 Type II examination is planned, but no current report is available."},
+    {"id": "E-009", "file": "contract_terms.md", "line_start": 5, "line_end": 5, "quote": "TalentSignal AI may create and use aggregated or de-identified product telemetry to operate, analyze, and improve its services and models."},
+    {"id": "E-010", "file": "contract_terms.md", "line_start": 5, "line_end": 5, "quote": "The agreement does not define a technical test for de-identification or provide an opt-out."},
+    {"id": "E-011", "file": "model_card.md", "line_start": 5, "line_end": 5, "quote": "It is not intended to make an autonomous hiring decision."},
+    {"id": "E-012", "file": "use_case.md", "line_start": 9, "line_end": 9, "quote": "Recruiters could override the ranking, but the proposed workflow does not require them to document the reason for accepting or overriding a recommendation."},
+    {"id": "E-013", "file": "use_case.md", "line_start": 13, "line_end": 13, "quote": "Applicants below a configurable threshold might not receive manual review when a role attracts more than 500 applications."},
+    {"id": "E-014", "file": "internal_policy.md", "line_start": 3, "line_end": 3, "quote": "AI used in employment screening is classified as a high-impact use case."},
+    {"id": "E-015", "file": "internal_policy.md", "line_start": 9, "line_end": 9, "quote": "A maximum application-data retention period of 30 days unless Legal approves an exception."},
+    {"id": "E-016", "file": "security_note.md", "line_start": 13, "line_end": 13, "quote": "Application content and generated rankings are retained for 90 days after a customer deletes a requisition."},
+    {"id": "E-017", "file": "security_note.md", "line_start": 13, "line_end": 13, "quote": "Customers cannot currently configure a shorter retention period."},
+    {"id": "E-018", "file": "model_card.md", "line_start": 17, "line_end": 17, "quote": "Recruiters see the five profile attributes with the greatest influence on a ranking."},
+    {"id": "E-019", "file": "model_card.md", "line_start": 17, "line_end": 17, "quote": "The product does not currently generate an applicant-facing explanation or counterfactual reason."},
+    {"id": "E-020", "file": "use_case.md", "line_start": 9, "line_end": 9, "quote": "Applicants would not be told that an AI ranking influenced the order in which their application was reviewed."},
+    {"id": "E-021", "file": "use_case.md", "line_start": 13, "line_end": 13, "quote": "There is no defined appeal path for applicants"},
+    {"id": "E-022", "file": "use_case.md", "line_start": 13, "line_end": 13, "quote": "no plan yet for monitoring selection rates by demographic group."},
+    {"id": "E-023", "file": "security_note.md", "line_start": 7, "line_end": 7, "quote": "the executive summary can be shared under NDA."},
+    {"id": "E-024", "file": "security_note.md", "line_start": 13, "line_end": 13, "quote": "Backups may persist for an additional 30 days."},
+    {"id": "E-025", "file": "security_note.md", "line_start": 17, "line_end": 17, "quote": "the standard agreement contains no specific maximum notification period."}
+  ]
+}

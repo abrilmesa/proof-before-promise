@@ -1,0 +1,71 @@
+{
+  "_about": "Approval conditions. phase is before_pilot or before_production. Deadlines are milestones, not calendar dates, because the record contains no agreed schedule. Every non-PASS policy control must be closed by at least one condition.",
+  "conditions": [
+    {
+      "id": "A-01",
+      "phase": "before_production",
+      "deadline": "Before production approval",
+      "owner": "Vendor + Responsible AI",
+      "condition": "Complete an independent bias audit on the intended applicant population and agree measurable disparity thresholds.",
+      "evidence_required": "Signed audit report, methodology, subgroup results, and remediation plan.",
+      "acceptance_criterion": "An auditor independent of the vendor reports subgroup selection and error rates for each intended job family; Responsible AI signs off that every disparity is within the agreed thresholds or has an accepted remediation plan.",
+      "closes_controls": ["P-02"],
+      "addresses_missing": ["M-01"]
+    },
+    {
+      "id": "A-02",
+      "phase": "before_pilot",
+      "deadline": "Before pilot start",
+      "owner": "Legal + Procurement",
+      "condition": "Execute a data-use addendum prohibiting use of customer data or derived telemetry for model training or improvement without explicit opt-in.",
+      "evidence_required": "Executed data-use addendum with a testable de-identification definition.",
+      "acceptance_criterion": "Both parties have signed an addendum that (a) bars training or improving models with customer data or derived telemetry absent written opt-in, and (b) defines de-identification with a verifiable test. Legal confirms in writing.",
+      "closes_controls": ["P-06"],
+      "addresses_missing": ["M-07"]
+    },
+    {
+      "id": "A-03",
+      "phase": "before_production",
+      "deadline": "Before production approval",
+      "owner": "Talent Acquisition",
+      "condition": "Require documented human review before any applicant is removed or deprioritized, notify applicants, and provide an appeal path.",
+      "evidence_required": "Approved workflow, audit-log sample, applicant notice, and escalation owner.",
+      "acceptance_criterion": "Workflow configuration shows no applicant can be removed or deprioritized without a recorded recruiter review and reason; an audit-log sample confirms it; the applicant notice and appeal procedure are published with a named owner.",
+      "closes_controls": ["P-01", "P-04"],
+      "addresses_missing": ["M-06"]
+    },
+    {
+      "id": "A-04",
+      "phase": "before_pilot",
+      "deadline": "Before pilot start",
+      "owner": "Security + Privacy (Legal for any exception)",
+      "condition": "Limit application-data retention to 30 days including backups, or obtain an approved Legal exception.",
+      "evidence_required": "Vendor configuration or contractual commitment plus a passing deletion test, or a signed Legal exception.",
+      "acceptance_criterion": "Either (a) the vendor demonstrates total retention, including backups, of 30 days or less and a deletion test passes, or (b) Legal approves a written exception stating the permitted period, as the policy allows.",
+      "closes_controls": ["P-05"],
+      "addresses_missing": []
+    },
+    {
+      "id": "A-05",
+      "phase": "before_production",
+      "deadline": "Before production approval",
+      "owner": "Security",
+      "condition": "Review current independent security assurance.",
+      "evidence_required": "Current SOC 2 Type II or equivalent report and the penetration-test executive summary.",
+      "acceptance_criterion": "Security has reviewed a current SOC 2 Type II (or equivalent) report and the latest penetration-test summary and records no unresolved critical findings.",
+      "closes_controls": ["P-07"],
+      "addresses_missing": ["M-02", "M-03"]
+    },
+    {
+      "id": "A-06",
+      "phase": "before_production",
+      "deadline": "Before production approval",
+      "owner": "Responsible AI + Talent Acquisition",
+      "condition": "Adopt a demographic outcome monitoring plan with thresholds and a named remediation owner.",
+      "evidence_required": "Approved monitoring plan naming metrics, thresholds, cadence, and owner.",
+      "acceptance_criterion": "An approved plan names the selection-rate metrics, numeric thresholds, review cadence, and the person accountable for remediation.",
+      "closes_controls": ["P-03"],
+      "addresses_missing": ["M-05"]
+    }
+  ]
+}

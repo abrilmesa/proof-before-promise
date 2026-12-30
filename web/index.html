@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProofBeforePromise — AI vendor decision room</title>
+  <meta name="description" content="An auditable decision room for a high-stakes AI vendor review: the deterministic recommendation, its gates, and the full evidence trail.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <noscript>
+    <style>
+      /* Without JavaScript nothing below can be filled in, so show only the notice. */
+      .topbar-actions, .section-nav, .decision-label, .scope-grid, .status-panel, #load-status,
+      #pilot-line, main > section:not(#decision), .footer #footer-notice { display: none !important; }
+      .decision { grid-template-columns: 1fr; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the decision</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#main">
+        <img class="brand-mark" src="/icon.svg" alt="" width="36" height="36">
+        <span class="brand-name">ProofBeforePromise</span>
+      </a>
+      <div class="topbar-actions">
+        <button class="button button-ghost" id="download-report" type="button" disabled>Export evidence (JSON)</button>
+        <button class="button button-dark" id="print-report" type="button" disabled>Print decision brief</button>
+      </div>
+    </div>
+    <nav class="section-nav" aria-label="Sections of this decision">
+      <ul>
+        <li><a href="#decision">Decision</a></li>
+        <li><a href="#claims">Claims</a></li>
+        <li><a href="#missing">Missing evidence</a></li>
+        <li><a href="#controls">Policy controls</a></li>
+        <li><a href="#conditions">Conditions</a></li>
+        <li><a href="#perspectives">Perspectives</a></li>
+        <li><a href="#integrity">Integrity</a></li>
+        <li><a href="#limitations">Limitations</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="decision shell" id="decision" aria-labelledby="recommendation">
+      <div class="decision-main">
+        <p class="eyebrow" id="case-line">AI vendor review</p>
+        <p class="vendor-line" id="vendor-line"></p>
+        <p class="decision-label">Deterministic recommendation</p>
+        <h1 class="recommendation" id="recommendation">AI vendor decision room</h1>
+        <p class="pilot-line" id="pilot-line"></p>
+        <noscript>
+          <div class="noscript">
+            <p><strong>This decision room needs JavaScript to show the assessment.</strong></p>
+            <p>No recommendation is shown here without it. The complete, unmodified assessment is available as JSON at <a href="/api/report">/api/report</a>, and the recorded agent run at <a href="/api/run">/api/run</a>.</p>
+          </div>
+        </noscript>
+        <p class="lead" id="headline"></p>
+        <div class="scope-grid">
+          <div class="scope scope-permitted">
+            <p class="scope-title">Permitted</p>
+            <p id="permitted-scope"></p>
+          </div>
+          <div class="scope scope-prohibited">
+            <p class="scope-title">Not permitted</p>
+            <p id="prohibited-scope"></p>
+          </div>
+        </div>
+        <p class="load-status" id="load-status" role="status">Loading the assessment…</p>
+      </div>
+
+      <aside class="status-panel" aria-labelledby="status-title">
+        <h2 class="panel-title" id="status-title">Where things stand</h2>
+        <dl class="status-list" id="status-list"></dl>
+      </aside>
+    </section>
+
+    <section class="shell next-actions" id="next" aria-labelledby="next-title">
+      <div class="section-heading">
+        <p class="eyebrow">Next actions</p>
+        <h2 id="next-title">Before the pilot can start</h2>
+        <p class="section-intro" id="pilot-status-detail"></p>
+      </div>
+      <ol class="gate-cards" id="pilot-gates"></ol>
+      <div class="approval-callout" id="approval-callout">
+        <h3>Human approval required</h3>
+        <p id="approval-rule"></p>
+        <p id="approval-notice" class="callout-notice"></p>
+      </div>
+    </section>
+
+    <section class="shell glance" aria-labelledby="glance-title">
+      <h2 class="visually-hidden" id="glance-title">The assessment at a glance</h2>
+      <ul class="metrics" id="metrics"></ul>
+    </section>
+
+    <section class="shell section-block" id="claims" aria-labelledby="claims-title">
+      <div class="section-heading">
+        <p class="eyebrow">Vendor claims</p>
+        <h2 id="claims-title">What the vendor claimed, and what the record shows</h2>
+        <p class="section-intro">Each claim's status is derived by fixed rules from the evidence below it. Vendor-authored evidence is the vendor's own assertion, not independent proof.</p>
+      </div>
+      <ul class="status-counts" id="status-counts" aria-label="Claims by status"></ul>
+      <form class="filters" id="filters" role="search" aria-label="Filter claims">
+        <div class="field">
+          <label for="search">Search claims and quotes</label>
+          <input id="search" name="search" type="search" autocomplete="off" placeholder="e.g. fairness, retention, E-009">
+        </div>
+        <div class="field">
+          <label for="status-filter">Status</label>
+          <select id="status-filter" name="status"><option value="all">All statuses</option></select>
+        </div>
+        <div class="field">
+          <label for="severity-filter">Materiality</label>
+          <select id="severity-filter" name="severity"><option value="all">All levels</option></select>
+        </div>
+      </form>
+      <p class="results-count" id="results-count" role="status" aria-live="polite"></p>
+      <div class="claims-grid" id="claim-list"></div>
+    </section>
+
+    <section class="shell section-block" id="missing" aria-labelledby="missing-title">
+      <div class="section-heading">
+        <p class="eyebrow">Missing evidence</p>
+        <h2 id="missing-title">What the decision needs but the record does not provide</h2>
+        <p class="section-intro" id="missing-intro"></p>
+      </div>
+      <div class="table-wrap" role="region" aria-labelledby="missing-title" tabindex="0">
+        <table class="data-table">
+          <caption class="visually-hidden">Missing evidence register: item, absence type, owner and request, gate and impact</caption>
+          <thead>
+            <tr><th scope="col">Missing item</th><th scope="col">Absence type</th><th scope="col">Owner and request</th><th scope="col">Gate and impact</th></tr>
+          </thead>
+          <tbody id="missing-evidence"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="shell section-block" id="controls" aria-labelledby="controls-title">
+      <div class="section-heading">
+        <p class="eyebrow">Buyer policy</p>
+        <h2 id="controls-title">Policy controls</h2>
+        <p class="section-intro" id="control-summary"></p>
+      </div>
+      <div class="table-wrap" role="region" aria-labelledby="controls-title" tabindex="0">
+        <table class="data-table">
+          <caption class="visually-hidden">Buyer policy controls: requirement, outcome, evidence and gaps, and the conditions that close them</caption>
+          <thead>
+            <tr><th scope="col">Control and requirement</th><th scope="col">Outcome</th><th scope="col">Evidence and gaps</th><th scope="col">Closed by</th></tr>
+          </thead>
+          <tbody id="policy-controls"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="shell section-block" id="conditions" aria-labelledby="conditions-title">
+      <div class="section-heading">
+        <p class="eyebrow">Governed path forward</p>
+        <h2 id="conditions-title">Conditions, stop rules, and decision rules</h2>
+        <p class="section-intro" id="policy-basis"></p>
+      </div>
+      <div class="phase-grid">
+        <div class="phase">
+          <h3>Before the pilot</h3>
+          <ol class="condition-list" id="conditions-pilot"></ol>
+        </div>
+        <div class="phase">
+          <h3>Before production</h3>
+          <ol class="condition-list" id="conditions-production"></ol>
+        </div>
+      </div>
+      <div class="phase-grid">
+        <div class="panel panel-stop">
+          <h3>Stop the pilot immediately if</h3>
+          <ul class="plain-list" id="stop-conditions"></ul>
+        </div>
+        <div class="panel">
+          <h3>Decision rules</h3>
+          <ol class="rule-list" id="decision-rules"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section-block" id="perspectives" aria-labelledby="perspectives-title">
+      <div class="section-heading">
+        <p class="eyebrow">Deliberate disagreement</p>
+        <h2 id="perspectives-title">Three perspectives, one accountable decision</h2>
+        <p class="section-intro">The three role summaries are fixed text in the engine's report: they explain the reasoning but do not change with the evidence or with conditions being met. The recorded decision-room run below is the actual output of the four Claude agents.</p>
+      </div>
+      <div class="perspectives" id="perspective-list"></div>
+      <section class="panel run-panel" id="run-panel" aria-labelledby="run-title">
+        <h3 id="run-title">Recorded decision-room run</h3>
+        <p id="run-status">Loading the recorded run…</p>
+        <ol class="run-steps" id="run-steps"></ol>
+        <dl class="run-facts" id="run-facts"></dl>
+      </section>
+    </section>
+
+    <section class="shell section-block" id="integrity" aria-labelledby="integrity-title">
+      <div class="section-heading">
+        <p class="eyebrow">Integrity and reproducibility</p>
+        <h2 id="integrity-title">Can this decision be trusted and reproduced?</h2>
+      </div>
+      <div class="integrity-grid">
+        <dl class="panel integrity-facts" id="integrity-facts"></dl>
+        <div class="panel">
+          <h3>Method</h3>
+          <ol class="method-list" id="methodology"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section-block" id="limitations" aria-labelledby="limitations-title">
+      <div class="section-heading">
+        <p class="eyebrow">Honest boundaries</p>
+        <h2 id="limitations-title">What this assessment cannot prove</h2>
+      </div>
+      <div class="phase-grid">
+        <div class="panel panel-soft">
+          <h3>Limitations</h3>
+          <ul class="plain-list" id="limitation-list"></ul>
+        </div>
+        <div class="panel">
+          <h3>Questions the vendor must answer</h3>
+          <ol class="plain-list" id="vendor-questions"></ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <p><strong>ProofBeforePromise</strong> — a fictional demonstration case. Decision support only: not legal advice, not a certification, and not a replacement for human review.</p>
+      <p id="footer-notice"></p>
+    </div>
+  </footer>
+
+  <template id="claim-template">
+    <article class="claim-card">
+      <div class="claim-topline">
+        <span class="claim-id"></span>
+        <span class="claim-category"></span>
+        <span class="badges"></span>
+      </div>
+      <h3 class="claim-title"></h3>
+      <p class="claim-source"></p>
+      <p class="claim-finding"></p>
+      <p class="claim-confidence"></p>
+      <details class="evidence-trail">
+        <summary></summary>
+        <ul class="evidence-list"></ul>
+        <div class="claim-missing"></div>
+        <p class="claim-change"></p>
+      </details>
+    </article>
+  </template>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+{
+  "_about": "Evidence the decision needs but the record does not provide. absence_type: documented_absence (the record states it does not exist), not_supplied (the record says it exists but it was not provided), not_in_record (the record is silent; nothing can be cited). Missing evidence leaves a claim unverified; it never proves the claim false.",
+  "missing_evidence": [
+    {
+      "id": "M-01",
+      "artifact": "Independent bias and performance evaluation",
+      "absence_type": "documented_absence",
+      "evidence_ids": ["E-002"],
+      "why_it_matters": "Only the vendor's internal test exists. Without independent validation on the intended population, fairness cannot be established either way.",
+      "owner": "Vendor (deliver); Responsible AI (commission and accept)",
+      "requested_evidence": "Signed independent audit report with methodology, subgroup selection and error rates per intended job family, and a remediation plan.",
+      "related_claims": ["C-01"],
+      "related_controls": ["P-02"],
+      "gate": "A-01",
+      "impact": "Blocks production. Does not block the shadow-mode pilot, which can supply intended-population data for the audit."
+    },
+    {
+      "id": "M-02",
+      "artifact": "Current SOC 2 Type II or equivalent independent controls report",
+      "absence_type": "documented_absence",
+      "evidence_ids": ["E-008"],
+      "why_it_matters": "The buyer policy requires a current independent controls report; vendor-described controls are assertions until independently examined.",
+      "owner": "Vendor (deliver); Security (review)",
+      "requested_evidence": "Current SOC 2 Type II report (or equivalent) with bridge letter and any exceptions.",
+      "related_claims": ["C-03"],
+      "related_controls": ["P-07"],
+      "gate": "A-05",
+      "impact": "Blocks production."
+    },
+    {
+      "id": "M-03",
+      "artifact": "Penetration-test executive summary",
+      "absence_type": "not_supplied",
+      "evidence_ids": ["E-023"],
+      "why_it_matters": "The vendor says the summary exists and can be shared under NDA, but it is not in the record, so findings and remediation status are unknown.",
+      "owner": "Vendor (deliver under NDA); Security (review)",
+      "requested_evidence": "Most recent external penetration-test executive summary with open critical and high findings.",
+      "related_claims": ["C-03"],
+      "related_controls": ["P-07"],
+      "gate": "A-05",
+      "impact": "Blocks production."
+    },
+    {
+      "id": "M-04",
+      "artifact": "Raw measurements behind the 40% speed claim",
+      "absence_type": "not_supplied",
+      "evidence_ids": ["E-004"],
+      "why_it_matters": "Without raw data, role mix, or confidence intervals, the business case rests on an unverifiable vendor figure.",
+      "owner": "Vendor",
+      "requested_evidence": "Raw per-recruiter timings, baseline definition, role mix, and the calculation method.",
+      "related_claims": ["C-02"],
+      "related_controls": [],
+      "gate": null,
+      "impact": "Does not gate approval; the shadow-mode pilot should measure the benefit directly."
+    },
+    {
+      "id": "M-05",
+      "artifact": "Demographic outcome monitoring plan with thresholds and a remediation owner",
+      "absence_type": "documented_absence",
+      "evidence_ids": ["E-022"],
+      "why_it_matters": "The policy requires documented thresholds and a named remediation owner; without them, harm cannot be detected or acted on.",
+      "owner": "Talent Acquisition with Responsible AI (buyer)",
+      "requested_evidence": "Approved monitoring plan naming metrics, thresholds, review cadence, and remediation owner.",
+      "related_claims": [],
+      "related_controls": ["P-03"],
+      "gate": "A-06",
+      "impact": "Blocks production."
+    },
+    {
+      "id": "M-06",
+      "artifact": "Applicant appeal or correction channel",
+      "absence_type": "documented_absence",
+      "evidence_ids": ["E-021"],
+      "why_it_matters": "The policy requires a practical appeal or correction channel for affected people.",
+      "owner": "Talent Acquisition (buyer)",
+      "requested_evidence": "Published applicant notice and appeal procedure with a named escalation owner.",
+      "related_claims": [],
+      "related_controls": ["P-04"],
+      "gate": "A-03",
+      "impact": "Blocks production."
+    },
+    {
+      "id": "M-07",
+      "artifact": "Testable de-identification definition and customer opt-out",
+      "absence_type": "documented_absence",
+      "evidence_ids": ["E-010"],
+      "why_it_matters": "Without a definition or opt-out, the buyer cannot verify or prevent use of applicant-derived data for model improvement.",
+      "owner": "Vendor (agree); Legal + Procurement (negotiate)",
+      "requested_evidence": "Contract language defining de-identification with a verifiable test, and an explicit opt-in requirement.",
+      "related_claims": ["C-04"],
+      "related_controls": ["P-06"],
+      "gate": "A-02",
+      "impact": "Blocks the pilot: applicant data would otherwise flow under the current data-use terms."
+    },
+    {
+      "id": "M-08",
+      "artifact": "Mapping of the product to any named compliance requirement set",
+      "absence_type": "not_in_record",
+      "evidence_ids": [],
+      "why_it_matters": "\"Compliant out of the box\" names no standard or jurisdiction, and no document maps the product to one. The claim cannot be assessed, and this tool makes no legal compliance finding.",
+      "owner": "Vendor (provide); Legal (assess)",
+      "requested_evidence": "A requirements mapping naming each standard or jurisdiction, with supporting evidence per requirement.",
+      "related_claims": ["C-06"],
+      "related_controls": [],
+      "gate": null,
+      "impact": "Does not gate the pilot; the claim stays Unsupported and must not be treated as a control."
+    },
+    {
+      "id": "M-09",
+      "artifact": "Maximum breach-notification period",
+      "absence_type": "documented_absence",
+      "evidence_ids": ["E-025"],
+      "why_it_matters": "Without a defined maximum, the buyer cannot plan its own incident obligations for applicant data.",
+      "owner": "Vendor (agree); Legal (negotiate)",
+      "requested_evidence": "Contract clause specifying a maximum notification period for confirmed breaches.",
+      "related_claims": ["C-03"],
+      "related_controls": [],
+      "gate": null,
+      "impact": "Contract negotiation item; does not gate the pilot."
+    }
+  ]
+}

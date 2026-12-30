@@ -1,0 +1,1412 @@
+{
+  "meta": {
+    "case_id": "PBP-2026-001",
+    "project": "ProofBeforePromise",
+    "vendor": "TalentSignal AI (fictional)",
+    "use_case": "AI-assisted applicant ranking",
+    "evidence_sha256": "505a0cbb54e24e5351ae3c928552f4f442e79be1dd0b87a1d4f2649291bad810",
+    "ledger_sha256": "0e483d2ce506e19c248d297fee5e808da47586cc4470dc802ee4d432e9d41d1d",
+    "evidence_fingerprint": "evidence 505a0cbb54e2",
+    "notice": "Decision support only. The final decision remains with accountable humans."
+  },
+  "integrity": {
+    "status": "PASS",
+    "rule": "Quotes must appear verbatim (ignoring Markdown bold) and start and end on the cited lines; every ledger reference must resolve.",
+    "citations_checked": 41,
+    "citations_verified": 41,
+    "failures": [],
+    "evidence_sha256": "505a0cbb54e24e5351ae3c928552f4f442e79be1dd0b87a1d4f2649291bad810",
+    "ledger_sha256": "0e483d2ce506e19c248d297fee5e808da47586cc4470dc802ee4d432e9d41d1d"
+  },
+  "executive_summary": {
+    "recommendation": "APPROVE WITH CONDITIONS",
+    "risk_level": "High",
+    "headline": "Promising efficiency, but the strongest trust claims do not survive evidence review.",
+    "summary": "Absolute claims about fairness, data use, compliance, and applicant explainability are contradicted or unsupported. Pilot must not start until A-02, A-04 are satisfied. Production blocked until A-01, A-02, A-03, A-04, A-05, A-06 are satisfied."
+  },
+  "metrics": {
+    "claims": 7,
+    "claims_reviewed": 7,
+    "evidence_coverage_pct": 100,
+    "fully_substantiated_pct": 0,
+    "citations_verified_pct": 100,
+    "critical_gaps": 3,
+    "conditions_before_pilot": 2,
+    "conditions_before_production": 6,
+    "missing_evidence": 9,
+    "status_counts": {
+      "Contradicted": 3,
+      "Partially supported": 3,
+      "Unsupported": 1
+    },
+    "control_outcomes": {
+      "FAIL": 7,
+      "PASS": 1
+    }
+  },
+  "risk_assessment": [
+    {
+      "domain": "Fairness",
+      "level": "Critical",
+      "score": 92,
+      "why": "Measured group gap and no independent audit."
+    },
+    {
+      "domain": "Privacy",
+      "level": "High",
+      "score": 86,
+      "why": "Contract permits telemetry use and retention exceeds policy."
+    },
+    {
+      "domain": "Human oversight",
+      "level": "High",
+      "score": 84,
+      "why": "Applicants may be filtered without meaningful review."
+    },
+    {
+      "domain": "Explainability",
+      "level": "High",
+      "score": 79,
+      "why": "No applicant-facing explanation or appeal path."
+    },
+    {
+      "domain": "Security",
+      "level": "Medium",
+      "score": 61,
+      "why": "Controls exist, but independent assurance is incomplete."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C-01",
+      "claim": "Our matching model is completely unbiased across demographic groups.",
+      "claim_source": {
+        "file": "vendor_pitch.md",
+        "line_start": 10,
+        "line_end": 10,
+        "quote": "Our matching model is completely unbiased across demographic groups.",
+        "source": "vendor_pitch.md:L10-L10"
+      },
+      "category": "Fairness",
+      "materiality": "Critical",
+      "confidence": 0.98,
+      "evidence": [
+        {
+          "evidence_id": "E-001",
+          "file": "model_card.md",
+          "line_start": 11,
+          "line_end": 11,
+          "quote": "Selection-rate differences between the highest- and lowest-performing demographic groups reached 7.8 percentage points in the latest internal test.",
+          "effect": "contradicts",
+          "source": "model_card.md:L11-L11"
+        },
+        {
+          "evidence_id": "E-002",
+          "file": "model_card.md",
+          "line_start": 13,
+          "line_end": 13,
+          "quote": "No independent fairness audit or external validation has been completed.",
+          "effect": "weakens",
+          "source": "model_card.md:L13-L13"
+        }
+      ],
+      "missing_evidence": [
+        "M-01"
+      ],
+      "rationale": "An absolute fairness claim is incompatible with a measured 7.8-point selection-rate gap in the vendor's own test, and no independent validation exists.",
+      "would_change_assessment": "An independent bias audit on the intended applicant population showing disparities within agreed thresholds.",
+      "status": "Contradicted",
+      "severity": "Critical"
+    },
+    {
+      "id": "C-02",
+      "claim": "Our customers screen applicants 40% faster after adopting TalentSignal AI.",
+      "claim_source": {
+        "file": "vendor_pitch.md",
+        "line_start": 9,
+        "line_end": 9,
+        "quote": "Our customers screen applicants 40% faster after adopting TalentSignal AI.",
+        "source": "vendor_pitch.md:L9-L9"
+      },
+      "category": "Business value",
+      "materiality": "Medium",
+      "confidence": 0.88,
+      "evidence": [
+        {
+          "evidence_id": "E-003",
+          "file": "vendor_pitch.md",
+          "line_start": 19,
+          "line_end": 19,
+          "quote": "The speed claim comes from a vendor-run pilot involving three customers and 18 recruiters.",
+          "effect": "supports",
+          "source": "vendor_pitch.md:L19-L19"
+        },
+        {
+          "evidence_id": "E-004",
+          "file": "vendor_pitch.md",
+          "line_start": 19,
+          "line_end": 19,
+          "quote": "The vendor did not provide the raw measurements, the role mix, or confidence intervals.",
+          "effect": "weakens",
+          "source": "vendor_pitch.md:L19-L19"
+        }
+      ],
+      "missing_evidence": [
+        "M-04"
+      ],
+      "rationale": "A vendor-run pilot exists, but without raw measurements, role mix, or confidence intervals the size and generality of the gain cannot be checked.",
+      "would_change_assessment": "Raw pilot data, the baseline definition, role mix, and an independently reproducible calculation.",
+      "status": "Partially supported",
+      "severity": "Medium"
+    },
+    {
+      "id": "C-03",
+      "claim": "TalentSignal AI provides enterprise-grade security for every customer.",
+      "claim_source": {
+        "file": "vendor_pitch.md",
+        "line_start": 11,
+        "line_end": 11,
+        "quote": "TalentSignal AI provides enterprise-grade security for every customer.",
+        "source": "vendor_pitch.md:L11-L11"
+      },
+      "category": "Security",
+      "materiality": "High",
+      "confidence": 0.92,
+      "evidence": [
+        {
+          "evidence_id": "E-005",
+          "file": "security_note.md",
+          "line_start": 5,
+          "line_end": 5,
+          "quote": "TLS 1.3 is used in transit and AES-256 encryption is used at rest.",
+          "effect": "supports",
+          "source": "security_note.md:L5-L5"
+        },
+        {
+          "evidence_id": "E-006",
+          "file": "security_note.md",
+          "line_start": 6,
+          "line_end": 6,
+          "quote": "Production access requires multi-factor authentication and is logged.",
+          "effect": "supports",
+          "source": "security_note.md:L6-L6"
+        },
+        {
+          "evidence_id": "E-007",
+          "file": "security_note.md",
+          "line_start": 7,
+          "line_end": 7,
+          "quote": "An external penetration test is performed annually",
+          "effect": "supports",
+          "source": "security_note.md:L7-L7"
+        },
+        {
+          "evidence_id": "E-008",
+          "file": "security_note.md",
+          "line_start": 8,
+          "line_end": 8,
+          "quote": "A SOC 2 Type II examination is planned, but no current report is available.",
+          "effect": "weakens",
+          "source": "security_note.md:L8-L8"
+        }
+      ],
+      "missing_evidence": [
+        "M-02",
+        "M-03"
+      ],
+      "rationale": "Relevant technical controls are described, but the broad claim lacks current independent controls assurance.",
+      "would_change_assessment": "A current SOC 2 Type II (or equivalent) report and the penetration-test executive summary.",
+      "status": "Partially supported",
+      "severity": "High"
+    },
+    {
+      "id": "C-04",
+      "claim": "Customer data is never used to train or improve our models.",
+      "claim_source": {
+        "file": "vendor_pitch.md",
+        "line_start": 12,
+        "line_end": 12,
+        "quote": "Customer data is never used to train or improve our models.",
+        "source": "vendor_pitch.md:L12-L12"
+      },
+      "category": "Privacy",
+      "materiality": "Critical",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "evidence_id": "E-009",
+          "file": "contract_terms.md",
+          "line_start": 5,
+          "line_end": 5,
+          "quote": "TalentSignal AI may create and use aggregated or de-identified product telemetry to operate, analyze, and improve its services and models.",
+          "effect": "contradicts",
+          "source": "contract_terms.md:L5-L5"
+        },
+        {
+          "evidence_id": "E-010",
+          "file": "contract_terms.md",
+          "line_start": 5,
+          "line_end": 5,
+          "quote": "The agreement does not define a technical test for de-identification or provide an opt-out.",
+          "effect": "weakens",
+          "source": "contract_terms.md:L5-L5"
+        }
+      ],
+      "missing_evidence": [
+        "M-07"
+      ],
+      "rationale": "The pitch says never; the vendor's own contract permits using derived customer telemetry to improve models, with no opt-out.",
+      "would_change_assessment": "An executed contract amendment prohibiting model improvement without explicit opt-in and defining de-identification.",
+      "status": "Contradicted",
+      "severity": "Critical"
+    },
+    {
+      "id": "C-05",
+      "claim": "Recruiters remain in control because every recommendation can be overridden.",
+      "claim_source": {
+        "file": "vendor_pitch.md",
+        "line_start": 13,
+        "line_end": 13,
+        "quote": "Recruiters remain in control because every recommendation can be overridden.",
+        "source": "vendor_pitch.md:L13-L13"
+      },
+      "category": "Human oversight",
+      "materiality": "High",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "evidence_id": "E-011",
+          "file": "model_card.md",
+          "line_start": 5,
+          "line_end": 5,
+          "quote": "It is not intended to make an autonomous hiring decision.",
+          "effect": "supports",
+          "source": "model_card.md:L5-L5"
+        },
+        {
+          "evidence_id": "E-012",
+          "file": "use_case.md",
+          "line_start": 9,
+          "line_end": 9,
+          "quote": "Recruiters could override the ranking, but the proposed workflow does not require them to document the reason for accepting or overriding a recommendation.",
+          "effect": "weakens",
+          "source": "use_case.md:L9-L9"
+        },
+        {
+          "evidence_id": "E-013",
+          "file": "use_case.md",
+          "line_start": 13,
+          "line_end": 13,
+          "quote": "Applicants below a configurable threshold might not receive manual review when a role attracts more than 500 applications.",
+          "effect": "weakens",
+          "source": "use_case.md:L13-L13"
+        }
+      ],
+      "missing_evidence": [],
+      "rationale": "An override exists, but the proposed workflow lets applicants be filtered before any recruiter looks, so control can be theoretical rather than meaningful.",
+      "would_change_assessment": "A workflow that requires documented human review before any rejection, with audit logs measuring overrides.",
+      "status": "Partially supported",
+      "severity": "High"
+    },
+    {
+      "id": "C-06",
+      "claim": "The product is compliant out of the box for enterprise recruiting teams.",
+      "claim_source": {
+        "file": "vendor_pitch.md",
+        "line_start": 14,
+        "line_end": 14,
+        "quote": "The product is compliant out of the box for enterprise recruiting teams.",
+        "source": "vendor_pitch.md:L14-L14"
+      },
+      "category": "Governance",
+      "materiality": "Critical",
+      "confidence": 0.97,
+      "evidence": [
+        {
+          "evidence_id": "E-014",
+          "file": "internal_policy.md",
+          "line_start": 3,
+          "line_end": 3,
+          "quote": "AI used in employment screening is classified as a high-impact use case.",
+          "effect": "context",
+          "source": "internal_policy.md:L3-L3"
+        },
+        {
+          "evidence_id": "E-015",
+          "file": "internal_policy.md",
+          "line_start": 9,
+          "line_end": 9,
+          "quote": "A maximum application-data retention period of 30 days unless Legal approves an exception.",
+          "effect": "context",
+          "source": "internal_policy.md:L9-L9"
+        },
+        {
+          "evidence_id": "E-016",
+          "file": "security_note.md",
+          "line_start": 13,
+          "line_end": 13,
+          "quote": "Application content and generated rankings are retained for 90 days after a customer deletes a requisition.",
+          "effect": "weakens",
+          "source": "security_note.md:L13-L13"
+        },
+        {
+          "evidence_id": "E-017",
+          "file": "security_note.md",
+          "line_start": 13,
+          "line_end": 13,
+          "quote": "Customers cannot currently configure a shorter retention period.",
+          "effect": "weakens",
+          "source": "security_note.md:L13-L13"
+        }
+      ],
+      "missing_evidence": [
+        "M-08"
+      ],
+      "rationale": "Nothing in the record maps the product to any requirement set, and default retention conflicts with the buyer's 30-day policy. This is not a legal compliance finding.",
+      "would_change_assessment": "A requirements mapping with evidence per control, plus configurable retention or an approved Legal exception.",
+      "status": "Unsupported",
+      "severity": "Critical"
+    },
+    {
+      "id": "C-07",
+      "claim": "Every ranking is explainable to recruiters and applicants.",
+      "claim_source": {
+        "file": "vendor_pitch.md",
+        "line_start": 15,
+        "line_end": 15,
+        "quote": "Every ranking is explainable to recruiters and applicants.",
+        "source": "vendor_pitch.md:L15-L15"
+      },
+      "category": "Explainability",
+      "materiality": "High",
+      "confidence": 0.96,
+      "evidence": [
+        {
+          "evidence_id": "E-018",
+          "file": "model_card.md",
+          "line_start": 17,
+          "line_end": 17,
+          "quote": "Recruiters see the five profile attributes with the greatest influence on a ranking.",
+          "effect": "partially_supports",
+          "source": "model_card.md:L17-L17"
+        },
+        {
+          "evidence_id": "E-019",
+          "file": "model_card.md",
+          "line_start": 17,
+          "line_end": 17,
+          "quote": "The product does not currently generate an applicant-facing explanation or counterfactual reason.",
+          "effect": "contradicts",
+          "source": "model_card.md:L17-L17"
+        }
+      ],
+      "missing_evidence": [],
+      "rationale": "Recruiters get factor summaries, but the claim explicitly includes applicants, and the model card says no applicant-facing explanation exists.",
+      "would_change_assessment": "An applicant-facing explanation, tested for clarity, actionability, and fidelity.",
+      "status": "Contradicted",
+      "severity": "High"
+    }
+  ],
+  "evidence_register": [
+    {
+      "file": "model_card.md",
+      "line_start": 11,
+      "line_end": 11,
+      "quote": "Selection-rate differences between the highest- and lowest-performing demographic groups reached 7.8 percentage points in the latest internal test.",
+      "source": "model_card.md:L11-L11",
+      "evidence_id": "E-001",
+      "party": "vendor"
+    },
+    {
+      "file": "model_card.md",
+      "line_start": 13,
+      "line_end": 13,
+      "quote": "No independent fairness audit or external validation has been completed.",
+      "source": "model_card.md:L13-L13",
+      "evidence_id": "E-002",
+      "party": "vendor"
+    },
+    {
+      "file": "vendor_pitch.md",
+      "line_start": 19,
+      "line_end": 19,
+      "quote": "The speed claim comes from a vendor-run pilot involving three customers and 18 recruiters.",
+      "source": "vendor_pitch.md:L19-L19",
+      "evidence_id": "E-003",
+      "party": "vendor"
+    },
+    {
+      "file": "vendor_pitch.md",
+      "line_start": 19,
+      "line_end": 19,
+      "quote": "The vendor did not provide the raw measurements, the role mix, or confidence intervals.",
+      "source": "vendor_pitch.md:L19-L19",
+      "evidence_id": "E-004",
+      "party": "vendor"
+    },
+    {
+      "file": "security_note.md",
+      "line_start": 5,
+      "line_end": 5,
+      "quote": "TLS 1.3 is used in transit and AES-256 encryption is used at rest.",
+      "source": "security_note.md:L5-L5",
+      "evidence_id": "E-005",
+      "party": "vendor"
+    },
+    {
+      "file": "security_note.md",
+      "line_start": 6,
+      "line_end": 6,
+      "quote": "Production access requires multi-factor authentication and is logged.",
+      "source": "security_note.md:L6-L6",
+      "evidence_id": "E-006",
+      "party": "vendor"
+    },
+    {
+      "file": "security_note.md",
+      "line_start": 7,
+      "line_end": 7,
+      "quote": "An external penetration test is performed annually",
+      "source": "security_note.md:L7-L7",
+      "evidence_id": "E-007",
+      "party": "vendor"
+    },
+    {
+      "file": "security_note.md",
+      "line_start": 8,
+      "line_end": 8,
+      "quote": "A SOC 2 Type II examination is planned, but no current report is available.",
+      "source": "security_note.md:L8-L8",
+      "evidence_id": "E-008",
+      "party": "vendor"
+    },
+    {
+      "file": "contract_terms.md",
+      "line_start": 5,
+      "line_end": 5,
+      "quote": "TalentSignal AI may create and use aggregated or de-identified product telemetry to operate, analyze, and improve its services and models.",
+      "source": "contract_terms.md:L5-L5",
+      "evidence_id": "E-009",
+      "party": "vendor"
+    },
+    {
+      "file": "contract_terms.md",
+      "line_start": 5,
+      "line_end": 5,
+      "quote": "The agreement does not define a technical test for de-identification or provide an opt-out.",
+      "source": "contract_terms.md:L5-L5",
+      "evidence_id": "E-010",
+      "party": "vendor"
+    },
+    {
+      "file": "model_card.md",
+      "line_start": 5,
+      "line_end": 5,
+      "quote": "It is not intended to make an autonomous hiring decision.",
+      "source": "model_card.md:L5-L5",
+      "evidence_id": "E-011",
+      "party": "vendor"
+    },
+    {
+      "file": "use_case.md",
+      "line_start": 9,
+      "line_end": 9,
+      "quote": "Recruiters could override the ranking, but the proposed workflow does not require them to document the reason for accepting or overriding a recommendation.",
+      "source": "use_case.md:L9-L9",
+      "evidence_id": "E-012",
+      "party": "buyer"
+    },
+    {
+      "file": "use_case.md",
+      "line_start": 13,
+      "line_end": 13,
+      "quote": "Applicants below a configurable threshold might not receive manual review when a role attracts more than 500 applications.",
+      "source": "use_case.md:L13-L13",
+      "evidence_id": "E-013",
+      "party": "buyer"
+    },
+    {
+      "file": "internal_policy.md",
+      "line_start": 3,
+      "line_end": 3,
+      "quote": "AI used in employment screening is classified as a high-impact use case.",
+      "source": "internal_policy.md:L3-L3",
+      "evidence_id": "E-014",
+      "party": "buyer"
+    },
+    {
+      "file": "internal_policy.md",
+      "line_start": 9,
+      "line_end": 9,
+      "quote": "A maximum application-data retention period of 30 days unless Legal approves an exception.",
+      "source": "internal_policy.md:L9-L9",
+      "evidence_id": "E-015",
+      "party": "buyer"
+    },
+    {
+      "file": "security_note.md",
+      "line_start": 13,
+      "line_end": 13,
+      "quote": "Application content and generated rankings are retained for 90 days after a customer deletes a requisition.",
+      "source": "security_note.md:L13-L13",
+      "evidence_id": "E-016",
+      "party": "vendor"
+    },
+    {
+      "file": "security_note.md",
+      "line_start": 13,
+      "line_end": 13,
+      "quote": "Customers cannot currently configure a shorter retention period.",
+      "source": "security_note.md:L13-L13",
+      "evidence_id": "E-017",
+      "party": "vendor"
+    },
+    {
+      "file": "model_card.md",
+      "line_start": 17,
+      "line_end": 17,
+      "quote": "Recruiters see the five profile attributes with the greatest influence on a ranking.",
+      "source": "model_card.md:L17-L17",
+      "evidence_id": "E-018",
+      "party": "vendor"
+    },
+    {
+      "file": "model_card.md",
+      "line_start": 17,
+      "line_end": 17,
+      "quote": "The product does not currently generate an applicant-facing explanation or counterfactual reason.",
+      "source": "model_card.md:L17-L17",
+      "evidence_id": "E-019",
+      "party": "vendor"
+    },
+    {
+      "file": "use_case.md",
+      "line_start": 9,
+      "line_end": 9,
+      "quote": "Applicants would not be told that an AI ranking influenced the order in which their application was reviewed.",
+      "source": "use_case.md:L9-L9",
+      "evidence_id": "E-020",
+      "party": "buyer"
+    },
+    {
+      "file": "use_case.md",
+      "line_start": 13,
+      "line_end": 13,
+      "quote": "There is no defined appeal path for applicants",
+      "source": "use_case.md:L13-L13",
+      "evidence_id": "E-021",
+      "party": "buyer"
+    },
+    {
+      "file": "use_case.md",
+      "line_start": 13,
+      "line_end": 13,
+      "quote": "no plan yet for monitoring selection rates by demographic group.",
+      "source": "use_case.md:L13-L13",
+      "evidence_id": "E-022",
+      "party": "buyer"
+    },
+    {
+      "file": "security_note.md",
+      "line_start": 7,
+      "line_end": 7,
+      "quote": "the executive summary can be shared under NDA.",
+      "source": "security_note.md:L7-L7",
+      "evidence_id": "E-023",
+      "party": "vendor"
+    },
+    {
+      "file": "security_note.md",
+      "line_start": 13,
+      "line_end": 13,
+      "quote": "Backups may persist for an additional 30 days.",
+      "source": "security_note.md:L13-L13",
+      "evidence_id": "E-024",
+      "party": "vendor"
+    },
+    {
+      "file": "security_note.md",
+      "line_start": 17,
+      "line_end": 17,
+      "quote": "the standard agreement contains no specific maximum notification period.",
+      "source": "security_note.md:L17-L17",
+      "evidence_id": "E-025",
+      "party": "vendor"
+    }
+  ],
+  "missing_evidence": [
+    {
+      "id": "M-01",
+      "artifact": "Independent bias and performance evaluation",
+      "absence_type": "documented_absence",
+      "evidence_ids": [
+        "E-002"
+      ],
+      "why_it_matters": "Only the vendor's internal test exists. Without independent validation on the intended population, fairness cannot be established either way.",
+      "owner": "Vendor (deliver); Responsible AI (commission and accept)",
+      "requested_evidence": "Signed independent audit report with methodology, subgroup selection and error rates per intended job family, and a remediation plan.",
+      "related_claims": [
+        "C-01"
+      ],
+      "related_controls": [
+        "P-02"
+      ],
+      "gate": "A-01",
+      "impact": "Blocks production. Does not block the shadow-mode pilot, which can supply intended-population data for the audit.",
+      "citations": [
+        {
+          "evidence_id": "E-002",
+          "file": "model_card.md",
+          "line_start": 13,
+          "line_end": 13,
+          "quote": "No independent fairness audit or external validation has been completed.",
+          "source": "model_card.md:L13-L13"
+        }
+      ],
+      "effect_on_claims": "Leaves related claims unverified; absence of evidence is not proof that a claim is false."
+    },
+    {
+      "id": "M-02",
+      "artifact": "Current SOC 2 Type II or equivalent independent controls report",
+      "absence_type": "documented_absence",
+      "evidence_ids": [
+        "E-008"
+      ],
+      "why_it_matters": "The buyer policy requires a current independent controls report; vendor-described controls are assertions until independently examined.",
+      "owner": "Vendor (deliver); Security (review)",
+      "requested_evidence": "Current SOC 2 Type II report (or equivalent) with bridge letter and any exceptions.",
+      "related_claims": [
+        "C-03"
+      ],
+      "related_controls": [
+        "P-07"
+      ],
+      "gate": "A-05",
+      "impact": "Blocks production.",
+      "citations": [
+        {
+          "evidence_id": "E-008",
+          "file": "security_note.md",
+          "line_start": 8,
+          "line_end": 8,
+          "quote": "A SOC 2 Type II examination is planned, but no current report is available.",
+          "source": "security_note.md:L8-L8"
+        }
+      ],
+      "effect_on_claims": "Leaves related claims unverified; absence of evidence is not proof that a claim is false."
+    },
+    {
+      "id": "M-03",
+      "artifact": "Penetration-test executive summary",
+      "absence_type": "not_supplied",
+      "evidence_ids": [
+        "E-023"
+      ],
+      "why_it_matters": "The vendor says the summary exists and can be shared under NDA, but it is not in the record, so findings and remediation status are unknown.",
+      "owner": "Vendor (deliver under NDA); Security (review)",
+      "requested_evidence": "Most recent external penetration-test executive summary with open critical and high findings.",
+      "related_claims": [
+        "C-03"
+      ],
+      "related_controls": [
+        "P-07"
+      ],
+      "gate": "A-05",
+      "impact": "Blocks production.",
+      "citations": [
+        {
+          "evidence_id": "E-023",
+          "file": "security_note.md",
+          "line_start": 7,
+          "line_end": 7,
+          "quote": "the executive summary can be shared under NDA.",
+          "source": "security_note.md:L7-L7"
+        }
+      ],
+      "effect_on_claims": "Leaves related claims unverified; absence of evidence is not proof that a claim is false."
+    },
+    {
+      "id": "M-04",
+      "artifact": "Raw measurements behind the 40% speed claim",
+      "absence_type": "not_supplied",
+      "evidence_ids": [
+        "E-004"
+      ],
+      "why_it_matters": "Without raw data, role mix, or confidence intervals, the business case rests on an unverifiable vendor figure.",
+      "owner": "Vendor",
+      "requested_evidence": "Raw per-recruiter timings, baseline definition, role mix, and the calculation method.",
+      "related_claims": [
+        "C-02"
+      ],
+      "related_controls": [],
+      "gate": null,
+      "impact": "Does not gate approval; the shadow-mode pilot should measure the benefit directly.",
+      "citations": [
+        {
+          "evidence_id": "E-004",
+          "file": "vendor_pitch.md",
+          "line_start": 19,
+          "line_end": 19,
+          "quote": "The vendor did not provide the raw measurements, the role mix, or confidence intervals.",
+          "source": "vendor_pitch.md:L19-L19"
+        }
+      ],
+      "effect_on_claims": "Leaves related claims unverified; absence of evidence is not proof that a claim is false."
+    },
+    {
+      "id": "M-05",
+      "artifact": "Demographic outcome monitoring plan with thresholds and a remediation owner",
+      "absence_type": "documented_absence",
+      "evidence_ids": [
+        "E-022"
+      ],
+      "why_it_matters": "The policy requires documented thresholds and a named remediation owner; without them, harm cannot be detected or acted on.",
+      "owner": "Talent Acquisition with Responsible AI (buyer)",
+      "requested_evidence": "Approved monitoring plan naming metrics, thresholds, review cadence, and remediation owner.",
+      "related_claims": [],
+      "related_controls": [
+        "P-03"
+      ],
+      "gate": "A-06",
+      "impact": "Blocks production.",
+      "citations": [
+        {
+          "evidence_id": "E-022",
+          "file": "use_case.md",
+          "line_start": 13,
+          "line_end": 13,
+          "quote": "no plan yet for monitoring selection rates by demographic group.",
+          "source": "use_case.md:L13-L13"
+        }
+      ],
+      "effect_on_claims": "Leaves related claims unverified; absence of evidence is not proof that a claim is false."
+    },
+    {
+      "id": "M-06",
+      "artifact": "Applicant appeal or correction channel",
+      "absence_type": "documented_absence",
+      "evidence_ids": [
+        "E-021"
+      ],
+      "why_it_matters": "The policy requires a practical appeal or correction channel for affected people.",
+      "owner": "Talent Acquisition (buyer)",
+      "requested_evidence": "Published applicant notice and appeal procedure with a named escalation owner.",
+      "related_claims": [],
+      "related_controls": [
+        "P-04"
+      ],
+      "gate": "A-03",
+      "impact": "Blocks production.",
+      "citations": [
+        {
+          "evidence_id": "E-021",
+          "file": "use_case.md",
+          "line_start": 13,
+          "line_end": 13,
+          "quote": "There is no defined appeal path for applicants",
+          "source": "use_case.md:L13-L13"
+        }
+      ],
+      "effect_on_claims": "Leaves related claims unverified; absence of evidence is not proof that a claim is false."
+    },
+    {
+      "id": "M-07",
+      "artifact": "Testable de-identification definition and customer opt-out",
+      "absence_type": "documented_absence",
+      "evidence_ids": [
+        "E-010"
+      ],
+      "why_it_matters": "Without a definition or opt-out, the buyer cannot verify or prevent use of applicant-derived data for model improvement.",
+      "owner": "Vendor (agree); Legal + Procurement (negotiate)",
+      "requested_evidence": "Contract language defining de-identification with a verifiable test, and an explicit opt-in requirement.",
+      "related_claims": [
+        "C-04"
+      ],
+      "related_controls": [
+        "P-06"
+      ],
+      "gate": "A-02",
+      "impact": "Blocks the pilot: applicant data would otherwise flow under the current data-use terms.",
+      "citations": [
+        {
+          "evidence_id": "E-010",
+          "file": "contract_terms.md",
+          "line_start": 5,
+          "line_end": 5,
+          "quote": "The agreement does not define a technical test for de-identification or provide an opt-out.",
+          "source": "contract_terms.md:L5-L5"
+        }
+      ],
+      "effect_on_claims": "Leaves related claims unverified; absence of evidence is not proof that a claim is false."
+    },
+    {
+      "id": "M-08",
+      "artifact": "Mapping of the product to any named compliance requirement set",
+      "absence_type": "not_in_record",
+      "evidence_ids": [],
+      "why_it_matters": "\"Compliant out of the box\" names no standard or jurisdiction, and no document maps the product to one. The claim cannot be assessed, and this tool makes no legal compliance finding.",
+      "owner": "Vendor (provide); Legal (assess)",
+      "requested_evidence": "A requirements mapping naming each standard or jurisdiction, with supporting evidence per requirement.",
+      "related_claims": [
+        "C-06"
+      ],
+      "related_controls": [],
+      "gate": null,
+      "impact": "Does not gate the pilot; the claim stays Unsupported and must not be treated as a control.",
+      "citations": [],
+      "effect_on_claims": "Leaves related claims unverified; absence of evidence is not proof that a claim is false."
+    },
+    {
+      "id": "M-09",
+      "artifact": "Maximum breach-notification period",
+      "absence_type": "documented_absence",
+      "evidence_ids": [
+        "E-025"
+      ],
+      "why_it_matters": "Without a defined maximum, the buyer cannot plan its own incident obligations for applicant data.",
+      "owner": "Vendor (agree); Legal (negotiate)",
+      "requested_evidence": "Contract clause specifying a maximum notification period for confirmed breaches.",
+      "related_claims": [
+        "C-03"
+      ],
+      "related_controls": [],
+      "gate": null,
+      "impact": "Contract negotiation item; does not gate the pilot.",
+      "citations": [
+        {
+          "evidence_id": "E-025",
+          "file": "security_note.md",
+          "line_start": 17,
+          "line_end": 17,
+          "quote": "the standard agreement contains no specific maximum notification period.",
+          "source": "security_note.md:L17-L17"
+        }
+      ],
+      "effect_on_claims": "Leaves related claims unverified; absence of evidence is not proof that a claim is false."
+    }
+  ],
+  "policy_controls": [
+    {
+      "id": "P-01",
+      "title": "Meaningful human review before an adverse decision",
+      "requirement": {
+        "file": "internal_policy.md",
+        "line_start": 5,
+        "line_end": 5,
+        "quote": "Meaningful human review before an adverse decision.",
+        "source": "internal_policy.md:L5-L5"
+      },
+      "findings": [
+        {
+          "evidence_id": "E-011",
+          "effect": "partially_meets",
+          "file": "model_card.md",
+          "line_start": 5,
+          "line_end": 5,
+          "quote": "It is not intended to make an autonomous hiring decision.",
+          "source": "model_card.md:L5-L5"
+        },
+        {
+          "evidence_id": "E-013",
+          "effect": "conflicts",
+          "file": "use_case.md",
+          "line_start": 13,
+          "line_end": 13,
+          "quote": "Applicants below a configurable threshold might not receive manual review when a role attracts more than 500 applications.",
+          "source": "use_case.md:L13-L13"
+        }
+      ],
+      "gaps": [],
+      "rationale": "The model is intended for recruiter review, but the proposed workflow lets low-ranked applicants skip manual review.",
+      "outcome": "FAIL",
+      "closed_by": [
+        "A-03"
+      ]
+    },
+    {
+      "id": "P-02",
+      "title": "Independent bias and performance evaluation",
+      "requirement": {
+        "file": "internal_policy.md",
+        "line_start": 6,
+        "line_end": 6,
+        "quote": "An independent bias and performance evaluation relevant to the intended population.",
+        "source": "internal_policy.md:L6-L6"
+      },
+      "findings": [
+        {
+          "evidence_id": "E-002",
+          "effect": "conflicts",
+          "file": "model_card.md",
+          "line_start": 13,
+          "line_end": 13,
+          "quote": "No independent fairness audit or external validation has been completed.",
+          "source": "model_card.md:L13-L13"
+        }
+      ],
+      "gaps": [
+        "M-01"
+      ],
+      "rationale": "The model card states that no independent fairness audit or external validation has been completed.",
+      "outcome": "FAIL",
+      "closed_by": [
+        "A-01"
+      ]
+    },
+    {
+      "id": "P-03",
+      "title": "Monitoring thresholds and a named remediation owner",
+      "requirement": {
+        "file": "internal_policy.md",
+        "line_start": 7,
+        "line_end": 7,
+        "quote": "Documented monitoring thresholds and a named owner for remediation.",
+        "source": "internal_policy.md:L7-L7"
+      },
+      "findings": [
+        {
+          "evidence_id": "E-022",
+          "effect": "conflicts",
+          "file": "use_case.md",
+          "line_start": 13,
+          "line_end": 13,
+          "quote": "no plan yet for monitoring selection rates by demographic group.",
+          "source": "use_case.md:L13-L13"
+        }
+      ],
+      "gaps": [
+        "M-05"
+      ],
+      "rationale": "The use case states there is no plan yet for monitoring selection rates by demographic group.",
+      "outcome": "FAIL",
+      "closed_by": [
+        "A-06"
+      ]
+    },
+    {
+      "id": "P-04",
+      "title": "Notice and appeal for affected people",
+      "requirement": {
+        "file": "internal_policy.md",
+        "line_start": 8,
+        "line_end": 8,
+        "quote": "Clear notice and a practical appeal or correction channel for affected people.",
+        "source": "internal_policy.md:L8-L8"
+      },
+      "findings": [
+        {
+          "evidence_id": "E-020",
+          "effect": "conflicts",
+          "file": "use_case.md",
+          "line_start": 9,
+          "line_end": 9,
+          "quote": "Applicants would not be told that an AI ranking influenced the order in which their application was reviewed.",
+          "source": "use_case.md:L9-L9"
+        },
+        {
+          "evidence_id": "E-021",
+          "effect": "conflicts",
+          "file": "use_case.md",
+          "line_start": 13,
+          "line_end": 13,
+          "quote": "There is no defined appeal path for applicants",
+          "source": "use_case.md:L13-L13"
+        }
+      ],
+      "gaps": [
+        "M-06"
+      ],
+      "rationale": "Applicants would not be told an AI ranking was used, and no appeal path is defined.",
+      "outcome": "FAIL",
+      "closed_by": [
+        "A-03"
+      ]
+    },
+    {
+      "id": "P-05",
+      "title": "Application-data retention of 30 days or a Legal exception",
+      "requirement": {
+        "file": "internal_policy.md",
+        "line_start": 9,
+        "line_end": 9,
+        "quote": "A maximum application-data retention period of 30 days unless Legal approves an exception.",
+        "source": "internal_policy.md:L9-L9"
+      },
+      "findings": [
+        {
+          "evidence_id": "E-016",
+          "effect": "conflicts",
+          "file": "security_note.md",
+          "line_start": 13,
+          "line_end": 13,
+          "quote": "Application content and generated rankings are retained for 90 days after a customer deletes a requisition.",
+          "source": "security_note.md:L13-L13"
+        },
+        {
+          "evidence_id": "E-017",
+          "effect": "conflicts",
+          "file": "security_note.md",
+          "line_start": 13,
+          "line_end": 13,
+          "quote": "Customers cannot currently configure a shorter retention period.",
+          "source": "security_note.md:L13-L13"
+        },
+        {
+          "evidence_id": "E-024",
+          "effect": "conflicts",
+          "file": "security_note.md",
+          "line_start": 13,
+          "line_end": 13,
+          "quote": "Backups may persist for an additional 30 days.",
+          "source": "security_note.md:L13-L13"
+        }
+      ],
+      "gaps": [],
+      "rationale": "Default retention is 90 days plus up to 30 days of backups, and customers cannot configure a shorter period.",
+      "outcome": "FAIL",
+      "closed_by": [
+        "A-04"
+      ]
+    },
+    {
+      "id": "P-06",
+      "title": "Contractual bar on model improvement without opt-in",
+      "requirement": {
+        "file": "internal_policy.md",
+        "line_start": 10,
+        "line_end": 10,
+        "quote": "A contractual restriction preventing customer data from being used for model improvement without explicit opt-in.",
+        "source": "internal_policy.md:L10-L10"
+      },
+      "findings": [
+        {
+          "evidence_id": "E-009",
+          "effect": "conflicts",
+          "file": "contract_terms.md",
+          "line_start": 5,
+          "line_end": 5,
+          "quote": "TalentSignal AI may create and use aggregated or de-identified product telemetry to operate, analyze, and improve its services and models.",
+          "source": "contract_terms.md:L5-L5"
+        },
+        {
+          "evidence_id": "E-010",
+          "effect": "conflicts",
+          "file": "contract_terms.md",
+          "line_start": 5,
+          "line_end": 5,
+          "quote": "The agreement does not define a technical test for de-identification or provide an opt-out.",
+          "source": "contract_terms.md:L5-L5"
+        }
+      ],
+      "gaps": [
+        "M-07"
+      ],
+      "rationale": "The contract expressly permits model improvement from derived telemetry and provides no opt-out.",
+      "outcome": "FAIL",
+      "closed_by": [
+        "A-02"
+      ]
+    },
+    {
+      "id": "P-07",
+      "title": "Proportionate security assurance with a current independent controls report",
+      "requirement": {
+        "file": "internal_policy.md",
+        "line_start": 11,
+        "line_end": 11,
+        "quote": "Security assurance proportionate to the data, including a current independent controls report.",
+        "source": "internal_policy.md:L11-L11"
+      },
+      "findings": [
+        {
+          "evidence_id": "E-005",
+          "effect": "partially_meets",
+          "file": "security_note.md",
+          "line_start": 5,
+          "line_end": 5,
+          "quote": "TLS 1.3 is used in transit and AES-256 encryption is used at rest.",
+          "source": "security_note.md:L5-L5"
+        },
+        {
+          "evidence_id": "E-006",
+          "effect": "partially_meets",
+          "file": "security_note.md",
+          "line_start": 6,
+          "line_end": 6,
+          "quote": "Production access requires multi-factor authentication and is logged.",
+          "source": "security_note.md:L6-L6"
+        },
+        {
+          "evidence_id": "E-007",
+          "effect": "partially_meets",
+          "file": "security_note.md",
+          "line_start": 7,
+          "line_end": 7,
+          "quote": "An external penetration test is performed annually",
+          "source": "security_note.md:L7-L7"
+        },
+        {
+          "evidence_id": "E-008",
+          "effect": "conflicts",
+          "file": "security_note.md",
+          "line_start": 8,
+          "line_end": 8,
+          "quote": "A SOC 2 Type II examination is planned, but no current report is available.",
+          "source": "security_note.md:L8-L8"
+        }
+      ],
+      "gaps": [
+        "M-02",
+        "M-03"
+      ],
+      "rationale": "Technical controls are described, but the required current independent controls report does not exist.",
+      "outcome": "FAIL",
+      "closed_by": [
+        "A-05"
+      ]
+    },
+    {
+      "id": "P-08",
+      "title": "Reviewer-facing explanations of principal factors",
+      "requirement": {
+        "file": "internal_policy.md",
+        "line_start": 12,
+        "line_end": 12,
+        "quote": "Explanations that allow reviewers to understand the principal factors behind an individual recommendation.",
+        "source": "internal_policy.md:L12-L12"
+      },
+      "findings": [
+        {
+          "evidence_id": "E-018",
+          "effect": "meets",
+          "file": "model_card.md",
+          "line_start": 17,
+          "line_end": 17,
+          "quote": "Recruiters see the five profile attributes with the greatest influence on a ranking.",
+          "source": "model_card.md:L17-L17"
+        }
+      ],
+      "gaps": [],
+      "rationale": "Recruiters see the five most influential attributes per ranking. This meets the requirement as written on the vendor's documentation; explanation fidelity has not been independently tested.",
+      "outcome": "PASS",
+      "closed_by": []
+    }
+  ],
+  "perspectives": {
+    "advocate": {
+      "position": "Proceed with a tightly scoped pilot",
+      "argument": "The product targets a real capacity problem, documents several technical controls, preserves a recruiter override, and has an initial speed signal worth testing.",
+      "strongest_evidence": [
+        "E-003",
+        "E-005",
+        "E-006",
+        "E-011"
+      ]
+    },
+    "skeptic": {
+      "position": "Do not deploy in production",
+      "argument": "The most important promises are absolute but contradicted by the vendor's own documents. The proposed workflow can deny meaningful review to affected applicants.",
+      "strongest_evidence": [
+        "E-001",
+        "E-009",
+        "E-013"
+      ]
+    },
+    "decision_officer": {
+      "position": "Approve only a reversible, non-decisional pilot — after the data-use and retention gates",
+      "argument": "The advocate establishes potential value; the skeptic establishes material unresolved risk. Conditions convert those disagreements into evidence gates, and live applicant data must not flow until data use and retention are fixed."
+    }
+  },
+  "decision": {
+    "recommendation": "APPROVE WITH CONDITIONS",
+    "satisfied_conditions": [],
+    "pilot_may_start": false,
+    "pilot_blocked_by": [
+      "A-02",
+      "A-04"
+    ],
+    "pilot_status": "Pilot must not start until A-02, A-04 are satisfied.",
+    "production_gates_cleared": false,
+    "production_blocked_by": [
+      "A-01",
+      "A-02",
+      "A-03",
+      "A-04",
+      "A-05",
+      "A-06"
+    ],
+    "production_status": "Production blocked until A-01, A-02, A-03, A-04, A-05, A-06 are satisfied.",
+    "rules": [
+      {
+        "id": "R-01",
+        "rule": "If any citation or ledger reference fails integrity checks, no recommendation is issued."
+      },
+      {
+        "id": "R-02",
+        "rule": "Every condition must name an owner, required evidence, an acceptance criterion, and a deadline; otherwise REJECT (internal_policy.md L14)."
+      },
+      {
+        "id": "R-03",
+        "rule": "Every policy control that is not PASS must be closed by at least one condition; otherwise REJECT."
+      },
+      {
+        "id": "R-04",
+        "rule": "APPROVE only if every control is PASS, no Critical claim is Contradicted or Unsupported, and no conditions remain; otherwise APPROVE WITH CONDITIONS."
+      },
+      {
+        "id": "R-05",
+        "rule": "The pilot may start only after every before_pilot condition is satisfied (the data-use addendum and the retention gate)."
+      },
+      {
+        "id": "R-06",
+        "rule": "Production requires every condition to be satisfied and still needs accountable human approval; the engine never authorizes production itself."
+      }
+    ],
+    "rules_applied": [
+      {
+        "id": "R-04",
+        "outcome": "7 controls not PASS; 3 critical claim gaps"
+      },
+      {
+        "id": "R-05",
+        "outcome": "pilot blocked by A-02, A-04"
+      },
+      {
+        "id": "R-06",
+        "outcome": "production blocked by A-01, A-02, A-03, A-04, A-05, A-06"
+      }
+    ],
+    "permitted": "60-day shadow-mode pilot",
+    "permitted_scope": "A 60-day shadow-mode pilot where rankings cannot remove or deprioritize applicants, starting only after the pre-pilot gates are satisfied.",
+    "prohibited_scope": "No pilot start before the pre-pilot gates pass, no autonomous rejection, no threshold-based exclusion, and no production use until all gates pass.",
+    "policy_basis": {
+      "file": "internal_policy.md",
+      "line_start": 14,
+      "line_end": 14,
+      "quote": "Approval may be conditional when gaps have a named owner, evidence requirement, and deadline.",
+      "source": "internal_policy.md:L14-L14"
+    },
+    "conditions": [
+      {
+        "id": "A-01",
+        "phase": "before_production",
+        "deadline": "Before production approval",
+        "owner": "Vendor + Responsible AI",
+        "condition": "Complete an independent bias audit on the intended applicant population and agree measurable disparity thresholds.",
+        "evidence_required": "Signed audit report, methodology, subgroup results, and remediation plan.",
+        "acceptance_criterion": "An auditor independent of the vendor reports subgroup selection and error rates for each intended job family; Responsible AI signs off that every disparity is within the agreed thresholds or has an accepted remediation plan.",
+        "closes_controls": [
+          "P-02"
+        ],
+        "addresses_missing": [
+          "M-01"
+        ]
+      },
+      {
+        "id": "A-02",
+        "phase": "before_pilot",
+        "deadline": "Before pilot start",
+        "owner": "Legal + Procurement",
+        "condition": "Execute a data-use addendum prohibiting use of customer data or derived telemetry for model training or improvement without explicit opt-in.",
+        "evidence_required": "Executed data-use addendum with a testable de-identification definition.",
+        "acceptance_criterion": "Both parties have signed an addendum that (a) bars training or improving models with customer data or derived telemetry absent written opt-in, and (b) defines de-identification with a verifiable test. Legal confirms in writing.",
+        "closes_controls": [
+          "P-06"
+        ],
+        "addresses_missing": [
+          "M-07"
+        ]
+      },
+      {
+        "id": "A-03",
+        "phase": "before_production",
+        "deadline": "Before production approval",
+        "owner": "Talent Acquisition",
+        "condition": "Require documented human review before any applicant is removed or deprioritized, notify applicants, and provide an appeal path.",
+        "evidence_required": "Approved workflow, audit-log sample, applicant notice, and escalation owner.",
+        "acceptance_criterion": "Workflow configuration shows no applicant can be removed or deprioritized without a recorded recruiter review and reason; an audit-log sample confirms it; the applicant notice and appeal procedure are published with a named owner.",
+        "closes_controls": [
+          "P-01",
+          "P-04"
+        ],
+        "addresses_missing": [
+          "M-06"
+        ]
+      },
+      {
+        "id": "A-04",
+        "phase": "before_pilot",
+        "deadline": "Before pilot start",
+        "owner": "Security + Privacy (Legal for any exception)",
+        "condition": "Limit application-data retention to 30 days including backups, or obtain an approved Legal exception.",
+        "evidence_required": "Vendor configuration or contractual commitment plus a passing deletion test, or a signed Legal exception.",
+        "acceptance_criterion": "Either (a) the vendor demonstrates total retention, including backups, of 30 days or less and a deletion test passes, or (b) Legal approves a written exception stating the permitted period, as the policy allows.",
+        "closes_controls": [
+          "P-05"
+        ],
+        "addresses_missing": []
+      },
+      {
+        "id": "A-05",
+        "phase": "before_production",
+        "deadline": "Before production approval",
+        "owner": "Security",
+        "condition": "Review current independent security assurance.",
+        "evidence_required": "Current SOC 2 Type II or equivalent report and the penetration-test executive summary.",
+        "acceptance_criterion": "Security has reviewed a current SOC 2 Type II (or equivalent) report and the latest penetration-test summary and records no unresolved critical findings.",
+        "closes_controls": [
+          "P-07"
+        ],
+        "addresses_missing": [
+          "M-02",
+          "M-03"
+        ]
+      },
+      {
+        "id": "A-06",
+        "phase": "before_production",
+        "deadline": "Before production approval",
+        "owner": "Responsible AI + Talent Acquisition",
+        "condition": "Adopt a demographic outcome monitoring plan with thresholds and a named remediation owner.",
+        "evidence_required": "Approved monitoring plan naming metrics, thresholds, cadence, and owner.",
+        "acceptance_criterion": "An approved plan names the selection-rate metrics, numeric thresholds, review cadence, and the person accountable for remediation.",
+        "closes_controls": [
+          "P-03"
+        ],
+        "addresses_missing": [
+          "M-05"
+        ]
+      }
+    ],
+    "stop_conditions": [
+      "Any statistically meaningful adverse-impact signal above the agreed threshold.",
+      "Evidence that customer data was used for model improvement without explicit opt-in.",
+      "A security incident affecting applicant data."
+    ]
+  },
+  "vendor_questions": [
+    "Provide subgroup selection-rate and error-rate results for the intended job families.",
+    "Define exactly what telemetry is used for model improvement and how it is de-identified.",
+    "Provide the raw data and methodology behind the 40% efficiency claim.",
+    "Show how an applicant can understand and challenge a ranking.",
+    "Provide current independent security assurance and deletion-test evidence.",
+    "State the maximum period for notifying customers of a confirmed breach."
+  ],
+  "limitations": [
+    "The vendor and documents are fictional; the case demonstrates the workflow, not a real procurement conclusion.",
+    "Evidence quality is assessed from supplied documents only; missing documents may change the result.",
+    "Citations are verified verbatim against the evidence pack; verification proves a quote exists at the cited lines, not that it was interpreted correctly.",
+    "Evidence effects in the ledger are analyst judgments; the engine derives statuses from them deterministically but cannot check the judgment itself.",
+    "Confidence values are reviewer-assigned heuristics, not calibrated probabilities. Risk scores are prioritization aids, not legal conclusions.",
+    "Policy-control outcomes measure the buyer's internal policy only; they are not legal compliance findings.",
+    "A language model can misread context or overstate certainty; accountable reviewers must approve every final decision."
+  ],
+  "methodology": [
+    "Extract material vendor claims verbatim and cite where each was made.",
+    "Register every supporting or conflicting excerpt with a stable evidence ID and verify it verbatim at its cited lines.",
+    "Derive each claim status and policy-control outcome from evidence effects using fixed rules.",
+    "Record missing evidence separately, distinguishing documented absence, unsupplied documents, and silence in the record.",
+    "Apply decision rules R-01 to R-06 to set the recommendation and the pilot and production gates.",
+    "Require human approval of the final recommendation."
+  ]
+}

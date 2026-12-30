@@ -1,0 +1,9 @@
+# OS metadata — never commit or package
+.DS_Store
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Personal Claude Code settings (permission approvals) — machine-specific
+.claude/settings.local.json

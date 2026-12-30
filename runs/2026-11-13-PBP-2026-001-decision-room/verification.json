@@ -1,0 +1,133 @@
+{
+  "run_id": "2026-11-13-PBP-2026-001-decision-room",
+  "result": "PASS",
+  "checks": [
+    "evaluate_case.json is byte-identical to a fresh engine run",
+    "record.json rebuilds identically from the saved reports",
+    "engine integrity is PASS",
+    "every E-/M- ID in every report exists in the register",
+    "every \"quote\" (file.md:Lx-Ly) in every report is verbatim at those lines",
+    "every other quotation is found in the evidence pack or engine output",
+    "every evidence reference verifies verbatim against data/",
+    "decision officer states the engine recommendation, pilot status, production status, and rules verbatim",
+    "skeptic never lists missing evidence as a contradiction",
+    "claim auditor gives an approval status"
+  ],
+  "line_cited_quotes_verified": 38,
+  "line_cited_quotes_checked": 38,
+  "evidence_references_verified": 25,
+  "evidence_references_checked": 25,
+  "quotations_not_exact_but_located": [
+    {
+      "report": "advocate",
+      "quote": "Completely unbiased",
+      "found": "shortened or re-cased label from evidence pack"
+    },
+    {
+      "report": "advocate",
+      "quote": "Never used to train",
+      "found": "shortened or re-cased label from evidence pack"
+    },
+    {
+      "report": "advocate",
+      "quote": "Explainable to … applicants",
+      "found": "shortened or re-cased label from evidence pack"
+    },
+    {
+      "report": "skeptic",
+      "quote": "would rank every applicant…",
+      "found": "shortened or re-cased label from evidence pack"
+    },
+    {
+      "report": "decision-officer",
+      "quote": "cannot harm applicants",
+      "found": "exact quote of an earlier agent report (not evidence)"
+    },
+    {
+      "report": "decision-officer",
+      "quote": "would rank every applicant…",
+      "found": "exact quote of an earlier agent report (not evidence)"
+    },
+    {
+      "report": "decision-officer",
+      "quote": "Before production approval…",
+      "found": "shortened or re-cased label from evidence pack"
+    },
+    {
+      "report": "claim-auditor",
+      "quote": "cannot harm applicants",
+      "found": "exact quote of an earlier agent report (not evidence)"
+    },
+    {
+      "report": "claim-auditor",
+      "quote": "A shadow pilot cannot harm applicants because rankings cannot remove or deprioritize anyone.",
+      "found": "exact quote of an earlier agent report (not evidence)"
+    },
+    {
+      "report": "claim-auditor",
+      "quote": "an assertion, not a record finding",
+      "found": "exact quote of an earlier agent report (not evidence)"
+    },
+    {
+      "report": "claim-auditor",
+      "quote": "breaks the buyer's 30-day policy",
+      "found": "exact quote of an earlier agent report (not evidence)"
+    },
+    {
+      "report": "claim-auditor",
+      "quote": "Completely unbiased",
+      "found": "exact quote of an earlier agent report (not evidence)"
+    },
+    {
+      "report": "claim-auditor",
+      "quote": "Never used to train",
+      "found": "exact quote of an earlier agent report (not evidence)"
+    },
+    {
+      "report": "claim-auditor",
+      "quote": "Explainable to … applicants",
+      "found": "exact quote of an earlier agent report (not evidence)"
+    },
+    {
+      "report": "claim-auditor",
+      "quote": "Retention is 90 days plus 30 days of backups",
+      "found": "exact quote of an earlier agent report (not evidence)"
+    },
+    {
+      "report": "claim-auditor",
+      "quote": "roughly 18,000 applications a quarter",
+      "found": "exact quote of an earlier agent report (not evidence)"
+    },
+    {
+      "report": "claim-auditor",
+      "quote": "C-07, recruiter half",
+      "found": "exact quote of an earlier agent report (not evidence)"
+    },
+    {
+      "report": "claim-auditor",
+      "quote": "list_evidence + check_integrity",
+      "found": "exact self-reference to text elsewhere in the same report (not evidence)"
+    },
+    {
+      "report": "claim-auditor",
+      "quote": "Before production approval…",
+      "found": "exact quote of an earlier agent report (not evidence)"
+    },
+    {
+      "report": "claim-auditor",
+      "quote": "would rank every applicant…",
+      "found": "exact quote of an earlier agent report (not evidence)"
+    },
+    {
+      "report": "claim-auditor",
+      "quote": "cannot harm applicants",
+      "found": "exact quote of an earlier agent report (not evidence)"
+    },
+    {
+      "report": "claim-auditor",
+      "quote": "breaks the buyer's 30-day policy",
+      "found": "exact quote of an earlier agent report (not evidence)"
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "proof-before-promise": {
+      "command": "python3",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/runtime/mcp_server.py"
+      ],
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    }
+  }
+}
